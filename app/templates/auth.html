@@ -12,22 +12,22 @@
     .testi { transition: opacity .5s ease, transform .5s ease; }
 </style>
 
-<div class="min-h-screen bg-zinc-950 text-zinc-200 relative overflow-hidden">
-    <div class="auth-orb w-[45vw] h-[45vw] bg-indigo-600 -top-[12%] -left-[12%]" aria-hidden="true"></div>
-    <div class="auth-orb w-[38vw] h-[38vw] bg-purple-600 -bottom-[14%] -right-[10%]" style="animation-delay:-5s" aria-hidden="true"></div>
+<div class="min-h-screen bg-[var(--bg-0)] text-[var(--t-1)] relative overflow-hidden transition-colors">
+    <div class="auth-orb w-[45vw] h-[45vw] bg-indigo-500/10 -top-[12%] -left-[12%]" aria-hidden="true"></div>
+    <div class="auth-orb w-[38vw] h-[38vw] bg-purple-500/10 -bottom-[14%] -right-[10%]" style="animation-delay:-5s" aria-hidden="true"></div>
 
     <!-- Navbar -->
-    <nav class="relative z-10 flex items-center justify-between px-5 md:px-10 py-4 border-b border-zinc-900/70 bg-zinc-950/70 backdrop-blur-md">
+    <nav class="relative z-10 flex items-center justify-between px-5 md:px-10 py-4 border-b border-[var(--border)] bg-[var(--bg-0)]/90 backdrop-blur-md">
         <a href="{{ url_for('main.index') }}" class="flex items-center gap-3">
-            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="icon-float w-10 h-10 object-cover" alt="Irus AI">
-            <div><p class="font-bold text-white leading-none">Irus AI</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Pro Assistant</p></div>
+            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="icon-float w-10 h-10 object-cover shadow-sm" alt="Irus AI">
+            <div><p class="font-bold text-[var(--t-1)] leading-none">Irus AI</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Pro Assistant</p></div>
         </a>
         <div class="flex items-center gap-3 md:gap-5 text-xs font-semibold">
             <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
-            <a href="{{ url_for('main.index') }}" class="hidden md:block text-zinc-400 hover:text-white transition-colors">Home</a>
-            <a href="/pricing" class="hidden md:block text-zinc-400 hover:text-white transition-colors">Pricing</a>
-            <button id="open-support-btn" class="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 active:scale-95"><i class="fas fa-mug-hot"></i> Support</button>
-            <button id="theme-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-400 active:scale-95" title="Theme"><i class="fas fa-sun text-xs sun-icon"></i><i class="fas fa-moon text-xs moon-icon"></i></button>
+            <a href="{{ url_for('main.index') }}" class="hidden md:block text-zinc-600 hover:text-[var(--t-1)] transition-colors">Home</a>
+            <a href="/pricing" class="hidden md:block text-zinc-600 hover:text-[var(--t-1)] transition-colors">Pricing</a>
+            <button id="open-support-btn" class="text-amber-600 hover:text-amber-500 flex items-center gap-1.5 active:scale-95"><i class="fas fa-mug-hot"></i> Support</button>
+            <button id="theme-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-600 active:scale-95" title="Theme"><i class="fas fa-sun text-xs sun-icon"></i><i class="fas fa-moon text-xs moon-icon"></i></button>
         </div>
     </nav>
 
@@ -38,35 +38,35 @@
                 <span class="badge badge-green"><i class="fas fa-circle text-[6px]"></i> Live</span>
                 <span class="badge badge-indigo"><i class="fas fa-bolt"></i> Groq · Gemini · Pollinations</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-4">Your personal AI<br><span class="text-grad caret" id="typewriter">command center.</span></h1>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--t-1)] leading-tight mb-4">Your personal AI<br><span class="text-grad caret" id="typewriter">command center.</span></h1>
             <p class="text-sm md:text-base text-zinc-500 mb-6 sm:mb-8 max-w-md">Chat, search the live web, analyze documents, generate art and build on the API — free forever.</p>
 
             <div class="grid grid-cols-2 gap-3 mb-8 max-w-md">
-                <div class="card-pro lift p-3 flex items-center gap-3"><i class="fas fa-globe text-blue-400"></i><span class="text-xs text-zinc-400">Live web search</span></div>
-                <div class="card-pro lift p-3 flex items-center gap-3"><i class="fas fa-file-pdf text-purple-400"></i><span class="text-xs text-zinc-400">Document intelligence</span></div>
-                <div class="card-pro lift p-3 flex items-center gap-3"><i class="fas fa-brain text-pink-400"></i><span class="text-xs text-zinc-400">Long-term memory</span></div>
-                <div class="card-pro lift p-3 flex items-center gap-3"><i class="fas fa-palette text-emerald-400"></i><span class="text-xs text-zinc-400">Image generation</span></div>
+                <div class="card-openai p-3 flex items-center gap-3 bg-[var(--bg-0)] border border-[var(--border)]"><i class="fas fa-globe text-blue-500"></i><span class="text-xs text-[var(--t-2)]">Live web search</span></div>
+                <div class="card-openai p-3 flex items-center gap-3 bg-[var(--bg-0)] border border-[var(--border)]"><i class="fas fa-file-pdf text-purple-500"></i><span class="text-xs text-[var(--t-2)]">Document intelligence</span></div>
+                <div class="card-openai p-3 flex items-center gap-3 bg-[var(--bg-0)] border border-[var(--border)]"><i class="fas fa-brain text-pink-500"></i><span class="text-xs text-[var(--t-2)]">Long-term memory</span></div>
+                <div class="card-openai p-3 flex items-center gap-3 bg-[var(--bg-0)] border border-[var(--border)]"><i class="fas fa-palette text-emerald-500"></i><span class="text-xs text-[var(--t-2)]">Image generation</span></div>
             </div>
 
             <div class="flex items-center gap-6 mb-8">
-                <div><p class="text-2xl font-bold text-white"><span class="counter" data-count="8">0</span>+</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest">AI superpowers</p></div>
-                <div class="w-px h-8 bg-zinc-800"></div>
-                <div><p class="text-2xl font-bold text-white"><span class="counter" data-count="100">0</span>%</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest">Free providers</p></div>
-                <div class="w-px h-8 bg-zinc-800"></div>
+                <div><p class="text-2xl font-bold text-[var(--t-1)]"><span class="counter" data-count="8">0</span>+</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest">AI superpowers</p></div>
+                <div class="w-px h-8 bg-zinc-200 dark:bg-zinc-800"></div>
+                <div><p class="text-2xl font-bold text-[var(--t-1)]"><span class="counter" data-count="100">0</span>%</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest">Free providers</p></div>
+                <div class="w-px h-8 bg-zinc-200 dark:bg-zinc-800"></div>
                 <div><p class="text-2xl">🔒</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest">Private by design</p></div>
             </div>
 
-            <div id="testimonial" class="testi glass p-4 rounded-2xl max-w-md">
-                <p id="testi-text" class="text-xs text-zinc-400 italic mb-2">"Irus replaced three apps for me — search, summarizer and image studio."</p>
+            <div id="testimonial" class="testi card-openai p-4 rounded-2xl max-w-md bg-[var(--bg-1)] border border-[var(--border)]">
+                <p id="testi-text" class="text-xs text-zinc-600 dark:text-zinc-400 italic mb-2">"Irus replaced three apps for me — search, summarizer and image studio."</p>
                 <p id="testi-author" class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">— Aarav, student</p>
             </div>
         </div>
 
         <!-- RIGHT: form card -->
-        <div id="auth-card" class="glow-card card-pro p-6 md:p-8">
-            <div class="relative grid grid-cols-2 bg-zinc-950 border border-zinc-800 rounded-xl p-1 mb-6">
-                <div id="tab-slider" class="tab-slider absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-zinc-800 rounded-lg"></div>
-                <button type="button" id="tab-login" class="relative z-10 py-2.5 text-sm font-semibold text-white">Sign In</button>
+        <div id="auth-card" class="card-openai p-6 md:p-8 bg-[var(--bg-0)] border border-[var(--border)] shadow-xl rounded-3xl">
+            <div class="relative grid grid-cols-2 bg-[var(--bg-1)] border border-[var(--border)] rounded-2xl p-1 mb-6">
+                <div id="tab-slider" class="tab-slider absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] bg-[var(--bg-0)] rounded-xl shadow-sm border border-[var(--border)]"></div>
+                <button type="button" id="tab-login" class="relative z-10 py-2.5 text-sm font-semibold text-[var(--t-1)]">Sign In</button>
                 <button type="button" id="tab-register" class="relative z-10 py-2.5 text-sm font-semibold text-zinc-500">Create Account</button>
             </div>
 

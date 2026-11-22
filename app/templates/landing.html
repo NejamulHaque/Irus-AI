@@ -52,99 +52,107 @@
 
     <style>
         :root {
-            --bg-dark: #050508;
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --accent: #06b6d4;
-            --border-glass: rgba(255, 255, 255, 0.08);
+            --bg-page: #ffffff;
+            --t-headline: #000000;
+            --t-body: #3f3f46;
+            --border-light: #e5e5e7;
+            --primary: #000000;
             --font-mono: 'JetBrains Mono', monospace;
         }
         body {
-            background-color: var(--bg-dark);
-            color: #f4f4f5;
-            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #18181b;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-display { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.025em; }
         .font-code { font-family: var(--font-mono); }
 
-        .cyber-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse at 50% 30%, black 40%, transparent 80%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        #hero-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: auto;
-            z-index: 1;
-        }
-
         .glass-nav {
-            background: rgba(8, 8, 14, 0.75);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-glass);
+            border-bottom: 1px solid #e5e5e7;
         }
 
         .headline-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 40%, #818cf8 70%, #c084fc 100%);
+            background: linear-gradient(135deg, #000000 0%, #27272a 50%, #4f46e5 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: textShimmer 6s linear infinite alternate;
-        }
-        @keyframes textShimmer {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 100% 50%; }
         }
 
         .btn-cyber {
-            position: relative;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
-            background-size: 200% 200%;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 20px -5px rgba(99, 102, 241, 0.5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            color: #ffffff;
+            font-weight: 600;
+            border-radius: 9999px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
         .btn-cyber:hover {
-            background-position: 100% 100%;
-            box-shadow: 0 8px 30px -5px rgba(168, 85, 247, 0.7);
-            transform: translateY(-2px) scale(1.01);
+            background: #27272a;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+            color: #ffffff;
         }
-        .btn-cyber:active { transform: translateY(0) scale(0.98); }
+        .btn-cyber:active { transform: scale(0.97); }
 
         .btn-glass {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            transition: all 0.25s ease;
+            background: #f4f4f5;
+            border: 1px solid #e5e5e7;
+            color: #18181b;
+            transition: all 0.2s ease;
         }
         .btn-glass:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(99, 102, 241, 0.5);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+            background: #e4e4e7;
+            border-color: #d4d4d8;
+            transform: translateY(-1px);
+            color: #000000;
+        }
+
+        .card-spotlight {
+            background: #ffffff;
+            border: 1px solid #e5e5e7;
+            border-radius: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+        }
+        .card-spotlight:hover {
+            border-color: #d4d4d8;
+            box-shadow: 0 10px 30px -8px rgba(0,0,0,0.08);
             transform: translateY(-2px);
+        }
+
+        .terminal-window {
+            background: #ffffff;
+            border: 1px solid #e5e5e7;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        .terminal-header {
+            background: #f7f7f8;
+            border-bottom: 1px solid #e5e5e7;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .live-beacon {
             animation: beaconGlow 2s ease-in-out infinite alternate;
         }
         @keyframes beaconGlow {
-            from { box-shadow: 0 0 5px rgba(16, 185, 129, 0.4); }
-            to { box-shadow: 0 0 16px rgba(16, 185, 129, 0.8); }
+            from { box-shadow: 0 0 3px rgba(16, 185, 129, 0.4); }
+            to { box-shadow: 0 0 10px rgba(16, 185, 129, 0.8); }
         }
 
         pre::-webkit-scrollbar { height: 5px; }
-        pre::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+        pre::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
 
         #mobile-drawer {
             transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
@@ -161,172 +169,213 @@
         }
     </style>
 </head>
-<body class="bg-[#050508] text-zinc-200 antialiased selection:bg-indigo-600/30 selection:text-white">
+<body class="bg-white text-zinc-900 antialiased selection:bg-black selection:text-white">
 
-    <!-- Cyber Background Layer -->
-    <div class="cyber-grid" aria-hidden="true"></div>
-
-    <!-- Ambient Glowing Orbs -->
-    <div class="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-indigo-600/10 blur-[130px] pointer-events-none z-0" aria-hidden="true"></div>
-    <div class="fixed bottom-[-15%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-purple-600/10 blur-[140px] pointer-events-none z-0" aria-hidden="true"></div>
-    <div class="fixed top-[45%] right-[15%] w-[35vw] h-[35vw] rounded-full bg-cyan-600/8 blur-[120px] pointer-events-none z-0" aria-hidden="true"></div>
-
-    <!-- ==================== HEADER NAVIGATION ==================== -->
+    <!-- ==================== HEADER NAVIGATION (OPENAI STYLE) ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Brand Logo -->
-            <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="Irus AI Pro Home">
-                <div class="relative">
-                    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-10 h-10 rounded-xl shadow-lg shadow-indigo-500/25 object-cover transition-transform group-hover:scale-105" alt="Irus AI Logo">
-                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-zinc-950 rounded-full live-beacon"></span>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-display font-bold text-lg text-white tracking-tight">Irus</span>
-                        <span class="font-display font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400">AI</span>
-                    </div>
-                    <p class="text-[9px] text-zinc-400 font-mono tracking-wider -mt-0.5">800 TPS • GROQ LPU</p>
-                </div>
-            </a>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-zinc-300" aria-label="Main Navigation">
-                <a href="#playground" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fas fa-play text-indigo-400 text-[10px]"></i> Live Sandbox</a>
-                <a href="#superpowers" class="hover:text-white transition-colors">Superpowers</a>
-                <a href="#benchmark" class="hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-bolt text-amber-400 text-[10px]"></i> Speed Test</a>
-                <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
-                <a href="#api" class="hover:text-white transition-colors font-mono">&lt;API/&gt;</a>
-                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
-                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
-            </nav>
-
-            <!-- Action Controls -->
-            <div class="flex items-center gap-2.5">
-                <!-- Audio Haptics Toggle -->
-                <button id="sfx-toggle" class="btn-glass w-9 h-9 rounded-xl flex items-center justify-center text-zinc-400 hover:text-indigo-400 transition-colors" title="Toggle Sound Effects (Web Audio)" aria-label="Toggle UI Audio">
-                    <i class="fas fa-volume-high text-xs" id="sfx-icon"></i>
-                </button>
-
-                <!-- ⌘K Command Palette Trigger -->
-                <button id="cmd-trigger" class="hidden sm:flex btn-glass px-2.5 py-1.5 rounded-xl items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors" title="Press ⌘K for Command Center">
-                    <i class="fas fa-terminal text-[10px] text-indigo-400"></i>
-                    <kbd class="font-mono text-[10px] bg-zinc-800/80 px-1.5 py-0.5 rounded border border-zinc-700">⌘K</kbd>
-                </button>
-
-                <!-- Try Irus Button (Home bar CTA: 4 free messages without login) -->
-                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus shadow-lg shadow-white/10 active:scale-95">
-                    <i class="fas fa-sparkles text-amber-500 text-[10px]"></i>
-                    <span>Try Irus</span>
+            <div class="flex items-center gap-8">
+                <a href="#home" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Irus AI Pro Home">
+                    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105" alt="Irus AI Logo">
+                    <span class="font-bold text-lg text-black tracking-tight">Irus AI</span>
                 </a>
 
-                <!-- Auth Buttons -->
-                <a href="{{ url_for('main.auth') }}" class="hidden sm:inline-flex btn-glass px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-200 hover:text-white">Sign In</a>
-                <a href="{{ url_for('main.auth') }}#register" class="hidden md:inline-flex btn-cyber px-4 py-2 rounded-xl text-xs font-bold text-white items-center gap-1.5">
-                    <span>Sign Up Free</span>
-                    <i class="fas fa-arrow-right text-[10px]"></i>
+                <!-- Desktop Nav Links (Matching OpenAI Navbar) -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-700" aria-label="Main Navigation">
+                    <a href="#superpowers" class="hover:text-black transition-colors">Research</a>
+                    <a href="#playground" class="hover:text-black transition-colors">Products</a>
+                    <a href="#benchmark" class="hover:text-black transition-colors">Speed Test</a>
+                    <a href="#architecture" class="hover:text-black transition-colors">Architecture</a>
+                    <a href="#api" class="hover:text-black transition-colors">Developers</a>
+                    <a href="#projects" class="hover:text-black transition-colors">Ecosystem</a>
+                    <a href="#pricing" class="hover:text-black transition-colors">Pricing</a>
+                    <button id="cmd-trigger" class="text-zinc-500 hover:text-black transition-colors flex items-center gap-1.5" title="Search (⌘K)" aria-label="Search">
+                        <i class="fas fa-magnifying-glass text-xs"></i>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Action Controls (Matching OpenAI Header Right) -->
+            <div class="flex items-center gap-3">
+                <!-- Audio SFX Toggle -->
+                <button id="sfx-toggle" class="btn-glass w-8 h-8 rounded-full flex items-center justify-center text-zinc-600 hover:text-black transition-colors text-xs" title="Toggle Sound Effects" aria-label="Toggle UI Audio">
+                    <i class="fas fa-volume-high text-[11px]" id="sfx-icon"></i>
+                </button>
+
+                <!-- Log In Link with Dropdown Chevron (OpenAI Style) -->
+                <a href="{{ url_for('main.auth') }}" class="text-xs sm:text-sm font-medium text-zinc-700 hover:text-black px-2 py-1.5 flex items-center gap-1 transition-colors">
+                    <span>Log in</span>
+                    <i class="fas fa-chevron-down text-[9px] opacity-60"></i>
+                </a>
+
+                <!-- Talk to Us Pill (OpenAI Style Light Grey) -->
+                <a href="#projects" class="hidden sm:inline-flex btn-openai-grey text-xs sm:text-sm !py-2 !px-4">
+                    <span>Talk to us</span>
+                </a>
+
+                <!-- Try Irus Pill (OpenAI Style Pure Black) -->
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus text-xs sm:text-sm !py-2 !px-4 shadow-sm flex items-center gap-1.5">
+                    <span>Try Irus</span>
+                    <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
                 </a>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden btn-glass w-9 h-9 rounded-xl flex items-center justify-center text-zinc-300 hover:text-white" aria-label="Open Mobile Menu">
+                <button id="mobile-menu-btn" class="lg:hidden btn-glass w-9 h-9 rounded-xl flex items-center justify-center text-zinc-700 hover:text-black" aria-label="Open Mobile Menu">
                     <i class="fas fa-bars text-sm"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-drawer" class="lg:hidden absolute top-full left-0 right-0 glass-nav border-t border-zinc-800/60 p-5 space-y-3 shadow-2xl">
-            <div class="grid grid-cols-2 gap-2 text-xs font-medium text-zinc-300">
-                <a href="{{ url_for('main.try_irus') }}" class="col-span-2 p-3 rounded-xl bg-white text-zinc-950 font-bold flex items-center justify-center gap-2 shadow-lg"><i class="fas fa-sparkles text-amber-500"></i> Try Irus (4 Free Messages)</a>
-                <a href="#playground" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-play text-indigo-400"></i> Live Sandbox</a>
-                <a href="#superpowers" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-wand-magic-sparkles text-purple-400"></i> Superpowers</a>
-                <a href="#benchmark" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-bolt text-amber-400"></i> Speed Race</a>
-                <a href="#architecture" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-microchip text-cyan-400"></i> Architecture</a>
-                <a href="#api" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-code text-emerald-400"></i> Developer API</a>
-                <a href="#pricing" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-crown text-amber-300"></i> Pro Pricing</a>
+        <div id="mobile-drawer" class="lg:hidden absolute top-full left-0 right-0 glass-nav border-t border-zinc-200 p-5 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 text-xs font-medium text-zinc-700">
+                <a href="{{ url_for('main.try_irus') }}" class="col-span-2 p-3 rounded-xl bg-black text-white font-bold flex items-center justify-center gap-2 shadow"><i class="fas fa-sparkles text-amber-400"></i> Try Irus (4 Free Messages)</a>
+                <a href="#playground" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-play text-zinc-800"></i> Live Sandbox</a>
+                <a href="#superpowers" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-wand-magic-sparkles text-zinc-800"></i> Superpowers</a>
+                <a href="#benchmark" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-bolt text-zinc-800"></i> Speed Race</a>
+                <a href="#architecture" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-microchip text-zinc-800"></i> Architecture</a>
+                <a href="#api" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-code text-zinc-800"></i> Developer API</a>
+                <a href="#pricing" class="p-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 flex items-center gap-2 mobile-link"><i class="fas fa-crown text-zinc-800"></i> Pro Pricing</a>
             </div>
-            <div class="pt-2 border-t border-zinc-800 flex gap-2">
+            <div class="pt-2 border-t border-zinc-200 flex gap-2">
                 <a href="{{ url_for('main.auth') }}" class="btn-glass flex-1 py-2.5 rounded-xl text-center text-xs font-semibold">Sign In</a>
                 <a href="{{ url_for('main.auth') }}#register" class="btn-cyber flex-1 py-2.5 rounded-xl text-center text-xs font-bold text-white">Create Account</a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== HERO SECTION WITH QUANTUM CANVAS ==================== -->
-    <section id="home" class="relative min-h-[92vh] flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <!-- Interactive 3D Particle Constellation Canvas -->
-        <canvas id="hero-canvas"></canvas>
-
-        <div class="relative z-10 max-w-5xl mx-auto text-center pointer-events-none">
-            <!-- Pulsing Status Badge -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/70 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-6 shadow-lg shadow-indigo-500/10 pointer-events-auto backdrop-blur-md">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 live-beacon"></span>
-                <span>Irus AI v3.5 Pro Engine</span>
-                <span class="text-zinc-500">•</span>
-                <span class="text-zinc-300 font-mono">100% Free Forever</span>
-            </div>
-
-            <!-- Main Headline with Shimmer -->
-            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] mb-6">
-                The Multimodal AI Platform<br>
-                <span class="headline-gradient">Engineered for Next-Gen Speed.</span>
+    <!-- ==================== HERO SECTION (EXACT OPENAI IMAGE 1 LAYOUT) ==================== -->
+    <section id="home" class="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden text-center">
+        <div class="max-w-6xl mx-auto">
+            <!-- Main Centered Title: "What can I help with?" (Exact OpenAI Image 1) -->
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold text-black tracking-tight mb-4">
+                What can I help with?
             </h1>
 
-            <!-- Dynamic Typewriter Subheadline -->
-            <p class="text-base sm:text-xl text-zinc-400 max-w-3xl mx-auto mb-8 font-normal leading-relaxed">
-                Chat at <strong class="text-white font-semibold">800+ tokens/sec</strong>, search the live web with automatic citations, analyze PDFs with RAG vector search, and synthesize art — all in one ultra-responsive command center.
+            <!-- Engine & Creator Subtitle -->
+            <p class="text-xs sm:text-sm text-zinc-500 max-w-xl mx-auto mb-8 leading-relaxed">
+                Powered by Groq LPUs &amp; Llama 3.3 70B • Engineered by <strong class="text-zinc-800 font-semibold">Nejamul Haque</strong> • 820+ Tokens/Sec
             </p>
 
-            <!-- Hero Action Controls -->
-            <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12 pointer-events-auto">
-                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !px-7 !py-3.5 !text-sm font-bold shadow-xl shadow-white/10 flex items-center gap-2.5 active:scale-95 transition-all">
-                    <i class="fas fa-sparkles text-amber-500"></i>
-                    <span>Try Irus Free</span>
-                    <span class="text-[10px] font-semibold bg-zinc-200 text-zinc-900 px-2 py-0.5 rounded-full ml-1">4 Free Msgs</span>
-                </a>
-                <a href="{{ url_for('main.auth') }}" class="btn-cyber px-6 py-3.5 rounded-full font-bold text-sm text-white flex items-center gap-2 shadow-lg shadow-indigo-500/20">
-                    <i class="fas fa-bolt text-amber-300"></i>
-                    <span>Sign In to Full App</span>
-                    <i class="fas fa-arrow-right text-xs opacity-80"></i>
-                </a>
-                <a href="#playground" class="btn-glass px-5 py-3.5 rounded-full font-semibold text-sm text-zinc-200 hover:text-white flex items-center gap-2">
-                    <i class="fas fa-terminal text-indigo-400"></i>
-                    <span>Interactive Sandbox</span>
-                </a>
+            <!-- Large Rounded Prompt Input Box (OpenAI Image 1) -->
+            <form action="{{ url_for('main.try_irus') }}" method="GET" class="openai-hero-box max-w-2xl mx-auto flex items-center justify-between p-3 border border-zinc-300 rounded-[28px] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:border-zinc-400 focus-within:border-zinc-700 focus-within:shadow-[0_4px_20px_rgba(0,0,0,0.1)] transition-all">
+                <input type="text" name="q" id="hero-prompt-input" placeholder="Help me plan a fun dinner party, search the web, or write code..." class="w-full bg-transparent text-sm sm:text-base text-zinc-900 placeholder-zinc-400 px-4 py-2.5 focus:outline-none" autocomplete="off">
+                <button type="submit" aria-label="Send prompt to Irus" class="openai-up-btn ml-2" title="Ask Irus">
+                    <i class="fas fa-arrow-up text-sm"></i>
+                </button>
+            </form>
+
+            <!-- Suggestion Pills Row Below Input Box (OpenAI Image 1) -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
+                <a href="{{ url_for('main.try_irus') }}" class="btn-openai-pill">Talk with Irus</a>
+                <a href="#superpowers" class="btn-openai-pill">Research</a>
+                <a href="#api" class="btn-openai-pill">API Platform</a>
+                <a href="#superpowers" class="btn-openai-pill">Document RAG</a>
+                <a href="#superpowers" class="btn-openai-pill">AI Image Studio</a>
+                <a href="#playground" class="btn-openai-pill">More</a>
             </div>
 
-            <!-- Live Telemetry Matrix Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto pointer-events-auto">
-                <div class="card-spotlight p-4 text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-white"><span class="counter" data-count="820">0</span><span class="text-indigo-400 text-lg"> tps</span></p>
-                    <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-mono mt-0.5">Streaming Throughput</p>
+            <!-- Two Visual Showcase Cards (Exact OpenAI Image 1 Layout) -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 max-w-6xl mx-auto mt-14 px-2 text-left">
+                <!-- Card 1 (Left, wider: 7 cols) - Cosmic Shooting Star / Groq LPU Speed -->
+                <div class="col-span-1 md:col-span-7 rounded-[28px] overflow-hidden relative p-8 sm:p-10 min-h-[380px] flex flex-col justify-between bg-black text-white shadow-xl border border-zinc-800 group">
+                    <!-- Embedded Canvas for interactive starfield constellation -->
+                    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-auto rounded-[28px] opacity-80"></canvas>
+                    
+                    <!-- Glowing Star Dust / Shooting Star CSS Visual (Matching Image 1) -->
+                    <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                        <div class="absolute top-[28%] left-[-10%] w-[85%] h-32 rounded-full bg-gradient-to-r from-transparent via-amber-200/25 to-white/70 blur-xl transform -rotate-12"></div>
+                        <div class="absolute top-[36%] right-[18%] w-8 h-8 rounded-full bg-white shadow-[0_0_35px_15px_rgba(255,255,255,0.85)]"></div>
+                    </div>
+
+                    <!-- Top Tag -->
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/80 border border-zinc-700/80 text-xs font-semibold text-zinc-300 backdrop-blur-md">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 live-beacon"></span>
+                            <span>Groq LPU Acceleration • 820 TPS</span>
+                        </span>
+                        <span class="text-xs font-mono text-zinc-400">&lt;15ms Latency</span>
+                    </div>
+
+                    <!-- Bottom Details -->
+                    <div class="relative z-10 pt-20">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-2">Next-Gen Streaming Intelligence</h2>
+                        <p class="text-xs sm:text-sm text-zinc-300 max-w-lg mb-5 leading-relaxed">
+                            Llama 3.3 70B versatile model streaming over 820 tokens/sec with automated web citations and vector RAG. Zero wait time.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#benchmark" class="btn-openai-grey !bg-white !text-black hover:!bg-zinc-200 !text-xs !py-2 !px-4 font-semibold">Explore Speed Race ↗</a>
+                            <a href="{{ url_for('main.try_irus') }}" class="btn-openai-grey !bg-white/10 !text-white hover:!bg-white/20 backdrop-blur-md !text-xs !py-2 !px-4">Try 4 Free Msgs</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="card-spotlight p-4 text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400">&lt;<span class="counter" data-count="15">0</span><span class="text-sm">ms</span></p>
-                    <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-mono mt-0.5">First-Token Latency</p>
+
+                <!-- Card 2 (Right, narrower: 5 cols) - Warm Cyber Horizon / DevSecOps by Nejamul Haque (Matching "Cyber at the Frontier" in Image 1) -->
+                <div class="col-span-1 md:col-span-5 rounded-[28px] overflow-hidden relative p-8 sm:p-10 min-h-[380px] flex flex-col justify-between bg-gradient-to-b from-[#0c0604] via-[#1a0c07] to-[#080302] text-white shadow-xl border border-amber-900/40 group">
+                    <!-- Warm horizon glow at bottom edge (like Cyber at the Frontier) -->
+                    <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-amber-600/30 via-orange-600/10 to-transparent pointer-events-none" aria-hidden="true"></div>
+                    <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-48 h-20 rounded-full bg-amber-400/40 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+                    <!-- Top Row (Matching Image 1: Irus on left, Cyber at the Frontier on right) -->
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="font-bold text-base text-white tracking-tight">Irus</span>
+                        <span class="text-xs font-semibold text-amber-200 tracking-wide font-mono">Cyber at the Frontier</span>
+                    </div>
+
+                    <!-- Floating subtle symbols background effect -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-15 font-mono text-xs select-none pointer-events-none" aria-hidden="true">
+                        <span>∫ ∑ ∇ λ ⊕ ⊗ ⨁ 0x9F</span>
+                    </div>
+
+                    <!-- Bottom Details -->
+                    <div class="relative z-10 pt-20">
+                        <p class="text-[11px] font-mono text-amber-400 uppercase tracking-widest mb-1.5">DevSecOps Architecture</p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">Engineered by Nejamul Haque</h2>
+                        <p class="text-xs sm:text-sm text-amber-100/80 mb-5 leading-relaxed">
+                            Built with hardened DevSecOps pipelines, zero credential leaks, real-time tool calling, and high-throughput REST APIs.
+                        </p>
+                        <a href="#architecture" class="btn-openai-grey !bg-amber-500/20 !text-amber-100 hover:!bg-amber-500/30 border border-amber-500/30 backdrop-blur-md !text-xs !py-2 !px-4 inline-flex items-center gap-1.5 font-medium">
+                            <span>View Architecture</span>
+                            <i class="fas fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
                 </div>
-                <div class="card-spotlight p-4 text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-purple-400">Llama 3.3</p>
-                    <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-mono mt-0.5">70B Versatile Intelligence</p>
+            </div>
+
+            <!-- Telemetry Matrix Strip (Crisp Minimalist Cards) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-5xl mx-auto mt-12 px-2">
+                <div class="card-spotlight p-5 text-center">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-black"><span class="counter" data-count="820">0</span><span class="text-indigo-600 text-lg"> tps</span></p>
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono mt-1">Streaming Throughput</p>
                 </div>
-                <div class="card-spotlight p-4 text-center">
-                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-amber-400">₹0 / $0</p>
-                    <p class="text-[10px] text-zinc-400 uppercase tracking-widest font-mono mt-0.5">Free For Everyone</p>
+                <div class="card-spotlight p-5 text-center">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600">&lt;<span class="counter" data-count="15">0</span><span class="text-sm">ms</span></p>
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono mt-1">First-Token Latency</p>
+                </div>
+                <div class="card-spotlight p-5 text-center">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-purple-600">Llama 3.3</p>
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono mt-1">70B Intelligence</p>
+                </div>
+                <div class="card-spotlight p-5 text-center">
+                    <p class="font-display text-2xl sm:text-3xl font-extrabold text-black">₹0 / $0</p>
+                    <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono mt-1">Free For Everyone</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ==================== LIVE INTERACTIVE AI SANDBOX PLAYGROUND ==================== -->
-    <section id="playground" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-gradient-to-b from-[#050508] via-zinc-950/80 to-[#050508]">
+    <section id="playground" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-[#fafafb]">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-10">
-                <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-terminal"></i> Interactive Hands-On Studio
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Experience the Superpowers. <span class="headline-gradient">Zero Signup Required.</span>
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     Select a capability below or type any prompt to watch Irus AI stream responses, ground facts from the live web, parse PDF documents, or synthesize visual artwork.
                 </p>
             </div>
@@ -339,51 +388,51 @@
                         <span class="terminal-dot red"></span>
                         <span class="terminal-dot yellow"></span>
                         <span class="terminal-dot green"></span>
-                        <span class="text-xs font-mono text-zinc-400 ml-2 font-semibold flex items-center gap-1.5">
-                            <i class="fas fa-robot text-indigo-400"></i> irus-sandbox.sh
+                        <span class="text-xs font-mono text-zinc-600 ml-2 font-semibold flex items-center gap-1.5">
+                            <i class="fas fa-robot text-black"></i> irus-sandbox.sh
                         </span>
                     </div>
 
                     <!-- Mode Selectors -->
                     <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar py-1" id="sandbox-tabs">
-                        <button class="sandbox-tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white flex items-center gap-1.5 transition-all" data-mode="chat">
+                        <button class="sandbox-tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-black text-white flex items-center gap-1.5 transition-all" data-mode="chat">
                             <i class="fas fa-comments text-[11px]"></i> <span>Neural Chat & Code</span>
                         </button>
-                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800/80 text-zinc-400 hover:text-white flex items-center gap-1.5 transition-all" data-mode="search">
+                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 flex items-center gap-1.5 transition-all" data-mode="search">
                             <i class="fas fa-globe text-[11px]"></i> <span>Live Web Search</span>
                         </button>
-                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800/80 text-zinc-400 hover:text-white flex items-center gap-1.5 transition-all" data-mode="rag">
+                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 flex items-center gap-1.5 transition-all" data-mode="rag">
                             <i class="fas fa-file-pdf text-[11px]"></i> <span>Document RAG</span>
                         </button>
-                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800/80 text-zinc-400 hover:text-white flex items-center gap-1.5 transition-all" data-mode="art">
+                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 flex items-center gap-1.5 transition-all" data-mode="art">
                             <i class="fas fa-palette text-[11px]"></i> <span>AI Art Studio</span>
                         </button>
-                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800/80 text-zinc-400 hover:text-white flex items-center gap-1.5 transition-all" data-mode="memory">
+                        <button class="sandbox-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 flex items-center gap-1.5 transition-all" data-mode="memory">
                             <i class="fas fa-brain text-[11px]"></i> <span>Synaptic Memory</span>
                         </button>
                     </div>
 
                     <!-- Live Telemetry Tag -->
-                    <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-600">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span id="live-speed-tag">820 TPS • 12ms TTFT</span>
                     </div>
                 </div>
 
                 <!-- Interactive Quick Prompt Pills -->
-                <div class="px-5 py-3 bg-zinc-950/60 border-b border-zinc-800/60 flex items-center gap-2 overflow-x-auto custom-scrollbar" id="prompt-pills-bar">
-                    <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-widest flex-shrink-0"><i class="fas fa-lightbulb text-amber-400 mr-1"></i>Try:</span>
+                <div class="px-5 py-3 bg-zinc-50 border-b border-zinc-200 flex items-center gap-2 overflow-x-auto custom-scrollbar" id="prompt-pills-bar">
+                    <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-widest flex-shrink-0"><i class="fas fa-lightbulb text-amber-500 mr-1"></i>Try:</span>
                 </div>
 
                 <!-- Studio Output Display Area -->
-                <div id="sandbox-output" class="p-5 sm:p-7 min-h-[320px] max-h-[480px] overflow-y-auto font-mono text-xs sm:text-sm text-zinc-300 leading-relaxed custom-scrollbar bg-[#07070b]">
+                <div id="sandbox-output" class="p-5 sm:p-7 min-h-[320px] max-h-[480px] overflow-y-auto font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed custom-scrollbar bg-[#111116]">
                 </div>
 
                 <!-- Studio Prompt Input Bar -->
-                <div class="p-3 sm:p-4 bg-zinc-900/90 border-t border-zinc-800 flex items-center gap-2 sm:gap-3">
+                <div class="p-3 sm:p-4 bg-white border-t border-zinc-200 flex items-center gap-2 sm:gap-3">
                     <div class="relative flex-1">
-                        <i class="fas fa-chevron-right absolute left-3.5 top-1/2 -translate-y-1/2 text-indigo-400 font-mono text-xs"></i>
-                        <input id="sandbox-input" type="text" placeholder="Type a prompt or select a pill above..." class="w-full bg-zinc-950 border border-zinc-800 focus:border-indigo-500 rounded-xl pl-8 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-mono">
+                        <i class="fas fa-chevron-right absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 font-mono text-xs"></i>
+                        <input id="sandbox-input" type="text" placeholder="Type a prompt or select a pill above..." class="w-full bg-zinc-50 border border-zinc-300 focus:border-black rounded-xl pl-8 pr-4 py-2.5 text-xs sm:text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-black font-mono">
                     </div>
                     <button id="sandbox-send-btn" class="btn-cyber px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center gap-1.5 flex-shrink-0">
                         <span>Execute</span>
@@ -393,13 +442,13 @@
             </div>
 
             <!-- Bottom Playground CTA -->
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-zinc-400">
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-zinc-500">
                 <div class="flex items-center gap-2">
-                    <i class="fas fa-sparkles text-amber-400"></i>
+                    <i class="fas fa-sparkles text-amber-500"></i>
                     <span>Guest Browser Trial: 4 free messages without login • Text responses only</span>
                 </div>
-                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1.5 !px-4 text-xs font-bold text-black bg-white hover:bg-zinc-200 shadow-md flex items-center gap-1.5">
-                    <i class="fas fa-sparkles text-amber-500"></i>
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1.5 !px-4 text-xs font-bold text-white bg-black hover:bg-zinc-800 shadow-sm flex items-center gap-1.5">
+                    <i class="fas fa-sparkles text-amber-400"></i>
                     <span>Try Irus Dedicated Mode</span>
                     <i class="fas fa-arrow-right text-[10px]"></i>
                 </a>
@@ -408,81 +457,81 @@
     </section>
 
     <!-- ==================== SPEED BENCHMARK ARENA ==================== -->
-    <section id="benchmark" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-[#050508]">
+    <section id="benchmark" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-flag-checkered"></i> Live Performance Race
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Groq LPU vs Legacy Cloud LLMs
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     Watch Irus AI stream full code & explanations in fractions of a second compared to traditional cloud infrastructure.
                 </p>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-6">
                 <!-- IRUS AI SPEED CARD -->
-                <div class="card-spotlight p-6 border-indigo-500/40 relative overflow-hidden">
+                <div class="card-spotlight p-6 border-zinc-300 relative overflow-hidden bg-white shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
                             <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-lg object-cover" alt="Irus">
                             <div>
-                                <h3 class="font-bold text-white text-base leading-none">Irus AI Pro (Groq LPU)</h3>
-                                <p class="text-[10px] text-indigo-400 font-mono mt-0.5">Llama 3.3 70B Versatile</p>
+                                <h3 class="font-bold text-black text-base leading-none">Irus AI Pro (Groq LPU)</h3>
+                                <p class="text-[10px] text-indigo-600 font-mono mt-0.5">Llama 3.3 70B Versatile</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold font-mono">820 TPS</span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold font-mono">820 TPS</span>
                     </div>
 
                     <!-- Progress Bar -->
-                    <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
-                        <div id="irus-race-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400 rounded-full benchmark-meter-fill" style="width: 0%;"></div>
+                    <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden mb-4 border border-zinc-200">
+                        <div id="irus-race-bar" class="h-full bg-gradient-to-r from-black via-zinc-800 to-indigo-600 rounded-full benchmark-meter-fill" style="width: 0%;"></div>
                     </div>
 
-                    <div id="irus-race-box" class="h-44 p-3.5 bg-zinc-950/80 rounded-xl border border-zinc-800/80 font-mono text-xs text-zinc-300 overflow-y-auto custom-scrollbar">
-                        <span class="text-zinc-600 italic">// Click "Start Speed Race" below to start benchmark</span>
+                    <div id="irus-race-box" class="h-44 p-3.5 bg-zinc-950 rounded-xl border border-zinc-800 font-mono text-xs text-zinc-200 overflow-y-auto custom-scrollbar">
+                        <span class="text-zinc-500 italic">// Click "Start Speed Race" below to start benchmark</span>
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between text-xs font-mono text-zinc-400">
-                        <span>Status: <strong id="irus-race-status" class="text-zinc-300">Ready</strong></span>
-                        <span>Elapsed: <strong id="irus-race-time" class="text-indigo-400">0.00s</strong></span>
+                    <div class="mt-4 flex items-center justify-between text-xs font-mono text-zinc-600">
+                        <span>Status: <strong id="irus-race-status" class="text-zinc-900">Ready</strong></span>
+                        <span>Elapsed: <strong id="irus-race-time" class="text-black font-bold">0.00s</strong></span>
                     </div>
                 </div>
 
                 <!-- LEGACY LLM SPEED CARD -->
-                <div class="card-spotlight p-6 relative overflow-hidden">
+                <div class="card-spotlight p-6 border-zinc-200 relative overflow-hidden bg-zinc-50 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-zinc-400 font-bold text-xs"><i class="fas fa-server"></i></div>
+                            <div class="w-8 h-8 rounded-lg bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold text-xs"><i class="fas fa-server"></i></div>
                             <div>
-                                <h3 class="font-bold text-zinc-300 text-base leading-none">Legacy Cloud LLMs</h3>
+                                <h3 class="font-bold text-zinc-800 text-base leading-none">Legacy Cloud LLMs</h3>
                                 <p class="text-[10px] text-zinc-500 font-mono mt-0.5">Standard Free Cloud APIs</p>
                             </div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-400 text-xs font-bold font-mono">35 TPS</span>
+                        <span class="px-2.5 py-1 rounded-full bg-zinc-200 text-zinc-600 text-xs font-bold font-mono">35 TPS</span>
                     </div>
 
                     <!-- Progress Bar -->
-                    <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden mb-4">
-                        <div id="legacy-race-bar" class="h-full bg-zinc-600 rounded-full benchmark-meter-fill" style="width: 0%;"></div>
+                    <div class="w-full h-2 bg-zinc-200 rounded-full overflow-hidden mb-4">
+                        <div id="legacy-race-bar" class="h-full bg-zinc-500 rounded-full benchmark-meter-fill" style="width: 0%;"></div>
                     </div>
 
-                    <div id="legacy-race-box" class="h-44 p-3.5 bg-zinc-950/80 rounded-xl border border-zinc-800/80 font-mono text-xs text-zinc-400 overflow-y-auto custom-scrollbar">
-                        <span class="text-zinc-600 italic">// Waiting for race trigger</span>
+                    <div id="legacy-race-box" class="h-44 p-3.5 bg-zinc-950 rounded-xl border border-zinc-800 font-mono text-xs text-zinc-400 overflow-y-auto custom-scrollbar">
+                        <span class="text-zinc-500 italic">// Waiting for race trigger</span>
                     </div>
 
-                    <div class="mt-4 flex items-center justify-between text-xs font-mono text-zinc-400">
-                        <span>Status: <strong id="legacy-race-status" class="text-zinc-500">Ready</strong></span>
-                        <span>Elapsed: <strong id="legacy-race-time" class="text-zinc-400">0.00s</strong></span>
+                    <div class="mt-4 flex items-center justify-between text-xs font-mono text-zinc-600">
+                        <span>Status: <strong id="legacy-race-status" class="text-zinc-700">Ready</strong></span>
+                        <span>Elapsed: <strong id="legacy-race-time" class="text-zinc-700">0.00s</strong></span>
                     </div>
                 </div>
             </div>
 
             <!-- Race Action Trigger -->
             <div class="text-center mt-8">
-                <button id="start-race-btn" class="btn-cyber px-8 py-3.5 rounded-2xl font-bold text-sm text-white inline-flex items-center gap-2">
+                <button id="start-race-btn" class="btn-cyber px-8 py-3.5 rounded-full font-bold text-sm text-white inline-flex items-center gap-2">
                     <i class="fas fa-play"></i>
                     <span>Run Speed Race (A* Pathfinding in Python)</span>
                 </button>
@@ -491,118 +540,118 @@
     </section>
 
     <!-- ==================== SIX CORE AI SUPERPOWERS ==================== -->
-    <section id="superpowers" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-gradient-to-b from-[#050508] via-zinc-950/60 to-[#050508]">
+    <section id="superpowers" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-[#fafafb]">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-14">
-                <span class="px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-wand-magic-sparkles"></i> Unrivaled Capabilities
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Built for Developers, Researchers & Creators
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     Every tool you need to think faster, write cleaner code, extract answers from unstructured data, and generate visuals.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- 1: Streaming Chat & Code -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-black text-xl mb-5">
                             <i class="fas fa-bolt"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">Ultra-Fast Streaming Chat</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                        <h3 class="font-display text-xl font-bold text-black mb-2">Ultra-Fast Streaming Chat</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
                             Instant token rendering powered by Groq LPU inference. Generates syntax-highlighted code, LaTeX formulas, and markdown tables with zero lag.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-indigo-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-black font-semibold">
                         <span>Llama 3.3 70B • Groq LPU</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
 
                 <!-- 2: Live Web Search -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-xl mb-5">
                             <i class="fas fa-globe"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">Live Web Search & Citations</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                        <h3 class="font-display text-xl font-bold text-black mb-2">Live Web Search & Citations</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
                             Never rely on stale training data. Irus crawls the live internet, synthesizes breaking news, and provides clickable authoritative source links.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-blue-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-blue-600 font-semibold">
                         <span>DuckDuckGo & Multi-Index</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
 
                 <!-- 3: Document RAG -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-600 text-xl mb-5">
                             <i class="fas fa-file-pdf"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">Document Intelligence (RAG)</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                        <h3 class="font-display text-xl font-bold text-black mb-2">Document Intelligence (RAG)</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
                             Upload PDFs, DOCX, or TXT files. Irus chunks, vectors, and semantically queries your knowledge base with precise page citations.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-purple-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-purple-600 font-semibold">
                         <span>Vector Chunking Engine</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
 
                 <!-- 4: Multimodal Vision -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-600 text-xl mb-5">
                             <i class="fas fa-eye"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">Multimodal Vision & OCR</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                        <h3 class="font-display text-xl font-bold text-black mb-2">Multimodal Vision & OCR</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
                             Attach screenshots, architecture charts, handwritten notes, or UI mockups. Irus analyzes visual structure and writes code to match.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-cyan-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-cyan-600 font-semibold">
                         <span>Gemini & Vision Pro</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
 
                 <!-- 5: AI Art Studio -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-600 text-xl mb-5">
                             <i class="fas fa-palette"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">AI Image Generation Studio</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
-                            Generate photorealistic art, cyberpunk concepts, 3D renders, and logos with `/image` directly inside your conversation stream.
+                        <h3 class="font-display text-xl font-bold text-black mb-2">AI Image Generation Studio</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
+                            Generate photorealistic art, concepts, 3D renders, and logos with `/image` directly inside your conversation stream.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-pink-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-pink-600 font-semibold">
                         <span>Pollinations Neural Flux</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
                 </div>
 
                 <!-- 6: Synaptic Memory -->
-                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between">
+                <div class="card-spotlight p-7 tilt-card flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 text-xl mb-5">
                             <i class="fas fa-brain"></i>
                         </div>
-                        <h3 class="font-display text-xl font-bold text-white mb-2">Persistent Synaptic Memory</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+                        <h3 class="font-display text-xl font-bold text-black mb-2">Persistent Synaptic Memory</h3>
+                        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4">
                             Irus remembers your coding style, project architecture, and personal preferences across every session without prompt repetition.
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-zinc-800/60 flex items-center justify-between text-xs font-mono text-emerald-400">
+                    <div class="pt-4 border-t border-zinc-100 flex items-center justify-between text-xs font-mono text-emerald-600 font-semibold">
                         <span>Cross-Chat Long-Term Memory</span>
                         <i class="fas fa-arrow-right"></i>
                     </div>
@@ -612,16 +661,16 @@
     </section>
 
     <!-- ==================== NEURAL ARCHITECTURE PIPELINE ==================== -->
-    <section id="architecture" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-[#050508]">
+    <section id="architecture" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-white">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-14">
-                <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-network-wired"></i> Under the Hood
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     High-Throughput Neural Pipeline
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     How Irus AI achieves sub-15ms first-token latency with zero compromise on reasoning depth.
                 </p>
             </div>
@@ -629,44 +678,44 @@
             <!-- Pipeline Flow Grid -->
             <div class="grid md:grid-cols-4 gap-4 relative">
                 <!-- Node 1 -->
-                <div class="pipeline-node cursor-pointer" data-arch-spec="query">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-mono text-sm font-bold mb-3">01</div>
-                    <h3 class="font-bold text-white text-sm mb-1">Intent & Prompt Router</h3>
-                    <p class="text-xs text-zinc-400">Semantic classification for code, web search, or document RAG routing.</p>
+                <div class="pipeline-node cursor-pointer p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm hover:border-black transition-all" data-arch-spec="query">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-black font-mono text-sm font-bold mb-3">01</div>
+                    <h3 class="font-bold text-black text-sm mb-1">Intent & Prompt Router</h3>
+                    <p class="text-xs text-zinc-600">Semantic classification for code, web search, or document RAG routing.</p>
                 </div>
 
                 <!-- Node 2 -->
-                <div class="pipeline-node cursor-pointer" data-arch-spec="retrieval">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 font-mono text-sm font-bold mb-3">02</div>
-                    <h3 class="font-bold text-white text-sm mb-1">Vector & Web Retrieval</h3>
-                    <p class="text-xs text-zinc-400">Parallel vector cosine search + asynchronous live search indexing.</p>
+                <div class="pipeline-node cursor-pointer p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm hover:border-black transition-all" data-arch-spec="retrieval">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-black font-mono text-sm font-bold mb-3">02</div>
+                    <h3 class="font-bold text-black text-sm mb-1">Vector & Web Retrieval</h3>
+                    <p class="text-xs text-zinc-600">Parallel vector cosine search + asynchronous live search indexing.</p>
                 </div>
 
                 <!-- Node 3 -->
-                <div class="pipeline-node cursor-pointer active" data-arch-spec="groq">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono text-sm font-bold mb-3">03</div>
-                    <h3 class="font-bold text-white text-sm mb-1">Groq LPU Inference</h3>
-                    <p class="text-xs text-zinc-400">Llama 3.3 70B running on custom tensor hardware at 820+ tokens/sec.</p>
+                <div class="pipeline-node cursor-pointer active p-5 rounded-2xl bg-zinc-50 border-2 border-black shadow-md" data-arch-spec="groq">
+                    <div class="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center font-mono text-sm font-bold mb-3">03</div>
+                    <h3 class="font-bold text-black text-sm mb-1">Groq LPU Inference</h3>
+                    <p class="text-xs text-zinc-600">Llama 3.3 70B running on custom tensor hardware at 820+ tokens/sec.</p>
                 </div>
 
                 <!-- Node 4 -->
-                <div class="pipeline-node cursor-pointer" data-arch-spec="stream">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-mono text-sm font-bold mb-3">04</div>
-                    <h3 class="font-bold text-white text-sm mb-1">Real-Time SSE Stream</h3>
-                    <p class="text-xs text-zinc-400">End-to-end encrypted Server-Sent Events stream straight to your UI.</p>
+                <div class="pipeline-node cursor-pointer p-5 rounded-2xl bg-white border border-zinc-200 shadow-sm hover:border-black transition-all" data-arch-spec="stream">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-black font-mono text-sm font-bold mb-3">04</div>
+                    <h3 class="font-bold text-black text-sm mb-1">Real-Time SSE Stream</h3>
+                    <p class="text-xs text-zinc-600">End-to-end encrypted Server-Sent Events stream straight to your UI.</p>
                 </div>
             </div>
 
             <!-- Architecture Spec Inspection Box -->
-            <div id="arch-spec-box" class="mt-6 p-5 rounded-2xl bg-zinc-900/70 border border-zinc-800 font-mono text-xs text-zinc-300 flex items-center justify-between flex-wrap gap-4">
+            <div id="arch-spec-box" class="mt-6 p-5 rounded-2xl bg-zinc-50 border border-zinc-200 font-mono text-xs text-zinc-800 flex items-center justify-between flex-wrap gap-4 shadow-sm">
                 <div class="flex items-center gap-3">
-                    <i class="fas fa-microchip text-emerald-400 text-xl"></i>
+                    <i class="fas fa-microchip text-black text-xl"></i>
                     <div>
-                        <p class="text-white font-bold">Groq LPUs (Language Processing Units)</p>
-                        <p class="text-zinc-400 text-[11px]">Deterministic tensor core latency • 230 MB SRAM per chip • Direct memory interconnect</p>
+                        <p class="text-black font-bold">Groq LPUs (Language Processing Units)</p>
+                        <p class="text-zinc-600 text-[11px]">Deterministic tensor core latency • 230 MB SRAM per chip • Direct memory interconnect</p>
                     </div>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold">
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold">
                     Peak Speed: 820 Tokens/Sec
                 </span>
             </div>
@@ -674,44 +723,44 @@
     </section>
 
     <!-- ==================== DEVELOPER API PLAYGROUND ==================== -->
-    <section id="api" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-gradient-to-b from-[#050508] via-zinc-950/70 to-[#050508]">
+    <section id="api" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-[#fafafb]">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
-                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-code"></i> Developer First
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Build on the Irus AI REST API
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     Generate an API key in your developer console and integrate Irus AI streaming chat directly into your apps with a single HTTP POST request.
                 </p>
             </div>
 
-            <div class="terminal-window">
-                <div class="terminal-header">
+            <div class="terminal-window border border-zinc-200 shadow-md">
+                <div class="terminal-header bg-zinc-100 border-b border-zinc-200">
                     <div class="flex items-center gap-2">
                         <span class="terminal-dot red"></span>
                         <span class="terminal-dot yellow"></span>
                         <span class="terminal-dot green"></span>
-                        <span class="text-xs font-mono text-zinc-400 ml-2 font-semibold">POST /api/v1/chat</span>
+                        <span class="text-xs font-mono text-zinc-700 ml-2 font-semibold">POST /api/v1/chat</span>
                     </div>
 
                     <!-- Language Switcher Tabs -->
                     <div class="flex items-center gap-1" id="api-lang-tabs">
-                        <button class="api-tab active px-2.5 py-1 rounded text-xs font-mono font-semibold bg-indigo-600 text-white" data-lang="curl">cURL</button>
-                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-800 text-zinc-400 hover:text-white" data-lang="python">Python</button>
-                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-800 text-zinc-400 hover:text-white" data-lang="js">JavaScript</button>
-                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-800 text-zinc-400 hover:text-white" data-lang="go">Go</button>
+                        <button class="api-tab active px-2.5 py-1 rounded text-xs font-mono font-semibold bg-black text-white" data-lang="curl">cURL</button>
+                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-200 text-zinc-700 hover:text-black" data-lang="python">Python</button>
+                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-200 text-zinc-700 hover:text-black" data-lang="js">JavaScript</button>
+                        <button class="api-tab px-2.5 py-1 rounded text-xs font-mono font-semibold bg-zinc-200 text-zinc-700 hover:text-black" data-lang="go">Go</button>
                     </div>
 
-                    <button id="copy-api-code" class="btn-glass px-2.5 py-1 rounded-lg text-xs font-mono text-zinc-300 hover:text-white flex items-center gap-1">
+                    <button id="copy-api-code" class="btn-glass px-2.5 py-1 rounded-lg text-xs font-mono text-zinc-700 hover:text-black flex items-center gap-1">
                         <i class="fas fa-copy text-[10px]"></i> Copy
                     </button>
                 </div>
 
-                <div class="p-5 sm:p-7 bg-[#07070b] overflow-x-auto custom-scrollbar">
-                    <pre id="api-code-block" class="font-mono text-xs sm:text-sm text-zinc-300 leading-relaxed"><code class="language-bash">curl -X POST https://irus-ai.onrender.com/api/v1/chat \
+                <div class="p-5 sm:p-7 bg-[#0d0d12] overflow-x-auto custom-scrollbar">
+                    <pre id="api-code-block" class="font-mono text-xs sm:text-sm text-zinc-200 leading-relaxed"><code class="language-bash">curl -X POST https://irus-ai.onrender.com/api/v1/chat \
   -H "Authorization: Bearer irus_live_YOUR_KEY_HERE" \
   -H "Content-Type: application/json" \
   -d '{
@@ -725,170 +774,170 @@
     </section>
 
     <!-- ==================== CREATOR ECOSYSTEM SHOWCASE ==================== -->
-    <section id="projects" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-[#050508]">
+    <section id="projects" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12">
-                <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-cubes"></i> Ecosystem
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Engineered by Nejamul Haque
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto">
                     Explore companion web apps, collaborative platforms, and open-source contributions.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- 1: Digital Lens -->
-                <a href="https://digital-lens.vercel.app/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group" style="text-decoration:none;">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-lg mb-4 group-hover:scale-110 transition-transform">
+                <a href="https://digital-lens.vercel.app/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group bg-white border border-zinc-200 shadow-sm rounded-2xl hover:border-black transition-all" style="text-decoration:none;">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 text-lg mb-4 group-hover:scale-110 transition-transform">
                         <i class="fas fa-camera"></i>
                     </div>
-                    <h3 class="font-bold text-white text-base mb-1 flex items-center justify-between">
+                    <h3 class="font-bold text-black text-base mb-1 flex items-center justify-between">
                         <span>Digital Lens</span>
-                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-cyan-400 transition-colors"></i>
+                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-black transition-colors"></i>
                     </h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed mb-3">AI image inspection, background removal, metadata analysis & enhancement.</p>
-                    <span class="text-[10px] font-mono text-cyan-400">Next.js • Computer Vision</span>
+                    <p class="text-xs text-zinc-600 leading-relaxed mb-3">AI image inspection, background removal, metadata analysis & enhancement.</p>
+                    <span class="text-[10px] font-mono text-cyan-700 font-semibold">Next.js • Computer Vision</span>
                 </a>
 
                 <!-- 2: CollabSheets -->
-                <a href="https://collabsheets.onrender.com/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group" style="text-decoration:none;">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-lg mb-4 group-hover:scale-110 transition-transform">
+                <a href="https://collabsheets.onrender.com/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group bg-white border border-zinc-200 shadow-sm rounded-2xl hover:border-black transition-all" style="text-decoration:none;">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 text-lg mb-4 group-hover:scale-110 transition-transform">
                         <i class="fas fa-table"></i>
                     </div>
-                    <h3 class="font-bold text-white text-base mb-1 flex items-center justify-between">
+                    <h3 class="font-bold text-black text-base mb-1 flex items-center justify-between">
                         <span>CollabSheets</span>
-                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-emerald-400 transition-colors"></i>
+                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-black transition-colors"></i>
                     </h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed mb-3">Real-time collaborative spreadsheet engine with live cell syncing and formula solver.</p>
-                    <span class="text-[10px] font-mono text-emerald-400">WebSockets • Python Flask</span>
+                    <p class="text-xs text-zinc-600 leading-relaxed mb-3">Real-time collaborative spreadsheet engine with live cell syncing and formula solver.</p>
+                    <span class="text-[10px] font-mono text-emerald-700 font-semibold">WebSockets • Python Flask</span>
                 </a>
 
                 <!-- 3: Nestfy -->
-                <a href="https://nestfy-beta.vercel.app/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group" style="text-decoration:none;">
-                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-lg mb-4 group-hover:scale-110 transition-transform">
+                <a href="https://nestfy-beta.vercel.app/" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group bg-white border border-zinc-200 shadow-sm rounded-2xl hover:border-black transition-all" style="text-decoration:none;">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 text-lg mb-4 group-hover:scale-110 transition-transform">
                         <i class="fas fa-house"></i>
                     </div>
-                    <h3 class="font-bold text-white text-base mb-1 flex items-center justify-between">
+                    <h3 class="font-bold text-black text-base mb-1 flex items-center justify-between">
                         <span>Nestfy</span>
-                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-amber-400 transition-colors"></i>
+                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-black transition-colors"></i>
                     </h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed mb-3">Modern real estate & property discovery platform with interactive map filters.</p>
-                    <span class="text-[10px] font-mono text-amber-400">React • TailwindCSS</span>
+                    <p class="text-xs text-zinc-600 leading-relaxed mb-3">Modern real estate & property discovery platform with interactive map filters.</p>
+                    <span class="text-[10px] font-mono text-amber-700 font-semibold">React • TailwindCSS</span>
                 </a>
 
-                <!-- 4: GitHub Repos -->
-                <a href="https://github.com/NejamulHaque" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group" style="text-decoration:none;">
-                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-lg mb-4 group-hover:scale-110 transition-transform">
+                <!-- 4: GitHub Repos (Nejamul Haque) -->
+                <a href="https://github.com/NejamulHaque" target="_blank" rel="noopener" class="card-spotlight p-6 tilt-card group bg-white border border-zinc-200 shadow-sm rounded-2xl hover:border-black transition-all" style="text-decoration:none;">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 flex items-center justify-center text-black text-lg mb-4 group-hover:scale-110 transition-transform">
                         <i class="fab fa-github"></i>
                     </div>
-                    <h3 class="font-bold text-white text-base mb-1 flex items-center justify-between">
+                    <h3 class="font-bold text-black text-base mb-1 flex items-center justify-between">
                         <span>GitHub Ecosystem</span>
-                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-purple-400 transition-colors"></i>
+                        <i class="fas fa-arrow-up-right-from-square text-xs text-zinc-400 group-hover:text-black transition-colors"></i>
                     </h3>
-                    <p class="text-xs text-zinc-400 leading-relaxed mb-3">Open-source DevSecOps pipelines, AI models, backend architectures & scripts.</p>
-                    <span class="text-[10px] font-mono text-purple-400">50+ Repositories • Star on GH</span>
+                    <p class="text-xs text-zinc-600 leading-relaxed mb-3">Open-source DevSecOps pipelines, AI models, backend architectures & scripts.</p>
+                    <span class="text-[10px] font-mono text-zinc-700 font-semibold">50+ Repositories • Star on GH</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- ==================== PRICING SECTION ==================== -->
-    <section id="pricing" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-gradient-to-b from-[#050508] via-zinc-950/80 to-[#050508]">
+    <section id="pricing" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-[#fafafb]">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-10">
-                <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-crown"></i> Transparent Pricing
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Free Forever. <span class="headline-gradient">Pro for Power Users.</span>
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-xl mx-auto">
                     Start completely free with no credit card required. Upgrade anytime via UPI for unlimited documents and 3× rate limits.
                 </p>
 
                 <!-- Monthly / Yearly Billing Toggle -->
-                <div class="mt-6 inline-flex items-center p-1.5 rounded-2xl bg-zinc-900 border border-zinc-800">
-                    <button id="toggle-monthly" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-all">Monthly</button>
-                    <button id="toggle-yearly" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-all flex items-center gap-1.5">
+                <div class="mt-6 inline-flex items-center p-1.5 rounded-full bg-zinc-200/80 border border-zinc-300">
+                    <button id="toggle-monthly" class="px-5 py-1.5 rounded-full text-xs font-semibold bg-black text-white transition-all shadow-sm">Monthly</button>
+                    <button id="toggle-yearly" class="px-5 py-1.5 rounded-full text-xs font-semibold text-zinc-700 hover:text-black transition-all flex items-center gap-1.5">
                         <span>Yearly</span>
-                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">SAVE 16%</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">SAVE 16%</span>
                     </button>
                 </div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 <!-- FREE TIER -->
-                <div class="card-spotlight p-7 flex flex-col justify-between">
+                <div class="card-spotlight p-7 flex flex-col justify-between bg-white border border-zinc-200 shadow-sm rounded-2xl">
                     <div>
-                        <h3 class="font-bold text-white text-lg mb-1">Community Free</h3>
-                        <p class="text-xs text-zinc-400 mb-5">Everything you need for everyday AI tasks.</p>
+                        <h3 class="font-bold text-black text-lg mb-1">Community Free</h3>
+                        <p class="text-xs text-zinc-500 mb-5">Everything you need for everyday AI tasks.</p>
                         <div class="mb-6">
-                            <span class="text-4xl font-extrabold text-white font-display">₹0</span>
+                            <span class="text-4xl font-extrabold text-black font-display">₹0</span>
                             <span class="text-xs text-zinc-500 font-mono">/ forever</span>
                         </div>
 
-                        <ul class="space-y-3 text-xs text-zinc-300">
-                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400"></i> Streaming AI chat (820 tps)</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400"></i> Live web search with citations</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400"></i> Document RAG (Up to 3 docs)</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400"></i> Image attachments (5 / day)</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-emerald-400"></i> 40 requests per minute</li>
+                        <ul class="space-y-3 text-xs text-zinc-700">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-black"></i> Streaming AI chat (820 tps)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-black"></i> Live web search with citations</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-black"></i> Document RAG (Up to 3 docs)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-black"></i> Image attachments (5 / day)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-check text-black"></i> 40 requests per minute</li>
                         </ul>
                     </div>
 
-                    <a href="{{ url_for('main.auth') }}#register" class="btn-glass w-full py-3 rounded-xl text-center text-xs font-bold text-white mt-8">
+                    <a href="{{ url_for('main.auth') }}#register" class="btn-openai-grey w-full !py-3 !rounded-xl text-center text-xs font-bold text-black mt-8">
                         Get Started Free
                     </a>
                 </div>
 
                 <!-- PRO MONTHLY -->
-                <div class="card-spotlight p-7 border-indigo-500/50 flex flex-col justify-between relative shadow-2xl shadow-indigo-500/10">
-                    <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-[10px] font-bold">MOST POPULAR</span>
+                <div class="card-spotlight p-7 border-2 border-black flex flex-col justify-between relative shadow-xl rounded-2xl bg-white">
+                    <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-black text-white text-[10px] font-bold">POPULAR</span>
                     <div>
-                        <h3 class="font-bold text-white text-lg mb-1">Pro Monthly</h3>
-                        <p class="text-xs text-zinc-400 mb-5">For power researchers & heavy developers.</p>
+                        <h3 class="font-bold text-black text-lg mb-1">Pro Monthly</h3>
+                        <p class="text-xs text-zinc-500 mb-5">For power researchers & heavy developers.</p>
                         <div class="mb-6">
-                            <span class="text-4xl font-extrabold text-white font-display">₹99</span>
+                            <span class="text-4xl font-extrabold text-black font-display">₹99</span>
                             <span class="text-xs text-zinc-500 font-mono">/ month</span>
                         </div>
 
-                        <ul class="space-y-3 text-xs text-zinc-200">
-                            <li class="flex items-center gap-2.5"><i class="fas fa-crown text-amber-400"></i> <strong>Everything in Free</strong></li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-infinity text-emerald-400"></i> <strong>Unlimited</strong> document uploads</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-infinity text-emerald-400"></i> <strong>Unlimited</strong> image generation</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-bolt text-indigo-400"></i> <strong>120 req/min</strong> (3× rate limit)</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-shield-halved text-cyan-400"></i> Priority Llama 3.3 70B routing</li>
+                        <ul class="space-y-3 text-xs text-zinc-800">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-crown text-amber-500"></i> <strong>Everything in Free</strong></li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-infinity text-black"></i> <strong>Unlimited</strong> document uploads</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-infinity text-black"></i> <strong>Unlimited</strong> image generation</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-bolt text-black"></i> <strong>120 req/min</strong> (3× rate limit)</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-shield-halved text-black"></i> Priority Llama 3.3 70B routing</li>
                         </ul>
                     </div>
 
-                    <a href="/pricing" class="btn-cyber w-full py-3 rounded-xl text-center text-xs font-bold text-white mt-8">
+                    <a href="/pricing" class="btn-cyber w-full !py-3 !rounded-xl text-center text-xs font-bold text-white mt-8">
                         Upgrade to Pro — ₹99
                     </a>
                 </div>
 
                 <!-- PRO YEARLY -->
-                <div class="card-spotlight p-7 flex flex-col justify-between relative">
-                    <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">2 MONTHS FREE</span>
+                <div class="card-spotlight p-7 flex flex-col justify-between relative bg-white border border-zinc-200 shadow-sm rounded-2xl">
+                    <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">2 MONTHS FREE</span>
                     <div>
-                        <h3 class="font-bold text-white text-lg mb-1">Pro Yearly</h3>
-                        <p class="text-xs text-zinc-400 mb-5">Annual commitment with priority perks.</p>
+                        <h3 class="font-bold text-black text-lg mb-1">Pro Yearly</h3>
+                        <p class="text-xs text-zinc-500 mb-5">Annual commitment with priority perks.</p>
                         <div class="mb-6">
-                            <span class="text-4xl font-extrabold text-white font-display">₹999</span>
+                            <span class="text-4xl font-extrabold text-black font-display">₹999</span>
                             <span class="text-xs text-zinc-500 font-mono">/ year</span>
                         </div>
 
-                        <ul class="space-y-3 text-xs text-zinc-300">
-                            <li class="flex items-center gap-2.5"><i class="fas fa-crown text-amber-400"></i> Everything in Pro Monthly</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-gift text-purple-400"></i> 2 Months completely free</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-wand-magic-sparkles text-amber-400"></i> Early beta access to new models</li>
-                            <li class="flex items-center gap-2.5"><i class="fas fa-award text-indigo-400"></i> Founder Supporter Badge on profile</li>
+                        <ul class="space-y-3 text-xs text-zinc-700">
+                            <li class="flex items-center gap-2.5"><i class="fas fa-crown text-amber-500"></i> Everything in Pro Monthly</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-gift text-purple-600"></i> 2 Months completely free</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-wand-magic-sparkles text-black"></i> Early beta access to new models</li>
+                            <li class="flex items-center gap-2.5"><i class="fas fa-award text-black"></i> Founder Supporter Badge on profile</li>
                         </ul>
                     </div>
 
-                    <a href="/pricing" class="btn-glass w-full py-3 rounded-xl text-center text-xs font-bold text-white hover:border-indigo-500 mt-8">
+                    <a href="/pricing" class="btn-openai-grey w-full !py-3 !rounded-xl text-center text-xs font-bold text-black mt-8">
                         Upgrade Yearly — ₹999
                     </a>
                 </div>
@@ -897,73 +946,73 @@
     </section>
 
     <!-- ==================== INTERACTIVE FAQ ACCORDION ==================== -->
-    <section id="faq" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 bg-[#050508]">
+    <section id="faq" class="relative py-20 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-white">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-10">
-                <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
+                <span class="px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-bold tracking-wider uppercase inline-flex items-center gap-1.5 mb-3">
                     <i class="fas fa-circle-question"></i> Clarifications
                 </span>
-                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-black tracking-tight mb-3">
                     Frequently Asked Questions
                 </h2>
-                <p class="text-sm sm:text-base text-zinc-400 max-w-xl mx-auto mb-6">
+                <p class="text-sm sm:text-base text-zinc-600 max-w-xl mx-auto mb-6">
                     Everything you need to know about models, security, and usage.
                 </p>
 
                 <!-- Search Filter for FAQ -->
                 <div class="relative max-w-md mx-auto">
-                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                    <input id="faq-search" type="text" placeholder="Search questions..." class="w-full bg-zinc-900/90 border border-zinc-800 focus:border-indigo-500 rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs"></i>
+                    <input id="faq-search" type="text" placeholder="Search questions..." class="w-full bg-zinc-50 border border-zinc-300 focus:border-black rounded-xl pl-9 pr-4 py-2 text-xs text-black placeholder-zinc-400 focus:outline-none">
                 </div>
             </div>
 
             <div class="space-y-3" id="faq-list">
-                <details class="card-spotlight p-5 cursor-pointer group">
-                    <summary class="font-semibold text-sm sm:text-base text-white flex items-center justify-between list-none">
+                <details class="card-spotlight p-5 cursor-pointer group bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-zinc-300">
+                    <summary class="font-semibold text-sm sm:text-base text-black flex items-center justify-between list-none">
                         <span>Is Irus AI really 100% free?</span>
-                        <i class="fas fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform text-xs"></i>
+                        <i class="fas fa-chevron-down text-zinc-400 group-open:rotate-180 transition-transform text-xs"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">
                         Yes! Irus AI is completely free to use. It leverages high-performance free tiers on Groq LPU inference, Google Gemini vision models, and Pollinations generative AI, running on cloud infrastructure engineered by Nejamul Haque.
                     </p>
                 </details>
 
-                <details class="card-spotlight p-5 cursor-pointer group">
-                    <summary class="font-semibold text-sm sm:text-base text-white flex items-center justify-between list-none">
+                <details class="card-spotlight p-5 cursor-pointer group bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-zinc-300">
+                    <summary class="font-semibold text-sm sm:text-base text-black flex items-center justify-between list-none">
                         <span>How is Irus AI so much faster than other AI chats?</span>
-                        <i class="fas fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform text-xs"></i>
+                        <i class="fas fa-chevron-down text-zinc-400 group-open:rotate-180 transition-transform text-xs"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">
                         Irus AI runs primary LLM inference on Groq's custom Language Processing Units (LPUs). LPUs utilize massive on-chip SRAM bandwidth rather than traditional GPU memory architectures, delivering up to 820+ tokens per second.
                     </p>
                 </details>
 
-                <details class="card-spotlight p-5 cursor-pointer group">
-                    <summary class="font-semibold text-sm sm:text-base text-white flex items-center justify-between list-none">
+                <details class="card-spotlight p-5 cursor-pointer group bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-zinc-300">
+                    <summary class="font-semibold text-sm sm:text-base text-black flex items-center justify-between list-none">
                         <span>Is my uploaded data and conversation history private?</span>
-                        <i class="fas fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform text-xs"></i>
+                        <i class="fas fa-chevron-down text-zinc-400 group-open:rotate-180 transition-transform text-xs"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">
                         Yes. Your documents and chats are stored strictly within your account. We never sell your personal data or use your private conversations to train public AI models. You can purge or export your data at any time.
                     </p>
                 </details>
 
-                <details class="card-spotlight p-5 cursor-pointer group">
-                    <summary class="font-semibold text-sm sm:text-base text-white flex items-center justify-between list-none">
+                <details class="card-spotlight p-5 cursor-pointer group bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-zinc-300">
+                    <summary class="font-semibold text-sm sm:text-base text-black flex items-center justify-between list-none">
                         <span>Can I use Irus AI in my own code via API?</span>
-                        <i class="fas fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform text-xs"></i>
+                        <i class="fas fa-chevron-down text-zinc-400 group-open:rotate-180 transition-transform text-xs"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
-                        Yes! Visit your Profile & Developer tab after signing in to generate your API keys. You can call <code class="text-indigo-400 font-mono">POST /api/v1/chat</code> from Python, JavaScript, cURL, or any HTTP client.
+                    <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">
+                        Yes! Visit your Profile & Developer tab after signing in to generate your API keys. You can call <code class="text-black bg-zinc-100 px-1 py-0.5 rounded font-mono">POST /api/v1/chat</code> from Python, JavaScript, cURL, or any HTTP client.
                     </p>
                 </details>
 
-                <details class="card-spotlight p-5 cursor-pointer group">
-                    <summary class="font-semibold text-sm sm:text-base text-white flex items-center justify-between list-none">
+                <details class="card-spotlight p-5 cursor-pointer group bg-white border border-zinc-200 rounded-2xl shadow-sm hover:border-zinc-300">
+                    <summary class="font-semibold text-sm sm:text-base text-black flex items-center justify-between list-none">
                         <span>Does Irus AI work on mobile as an app?</span>
-                        <i class="fas fa-chevron-down text-zinc-500 group-open:rotate-180 transition-transform text-xs"></i>
+                        <i class="fas fa-chevron-down text-zinc-400 group-open:rotate-180 transition-transform text-xs"></i>
                     </summary>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-zinc-600 mt-3 leading-relaxed">
                         Yes. Irus AI is a full Progressive Web App (PWA). You can tap "Install App" or "Add to Home Screen" on iOS and Android to get full-screen native performance.
                     </p>
                 </details>
@@ -972,15 +1021,15 @@
     </section>
 
     <!-- ==================== FINAL CTA BAND ==================== -->
-    <section class="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-800/60 overflow-hidden">
+    <section class="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-zinc-200 bg-[#fafafb] overflow-hidden">
         <div class="max-w-4xl mx-auto text-center relative z-10">
-            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-4">
+            <h2 class="font-display text-4xl sm:text-6xl font-extrabold text-black tracking-tight mb-4">
                 Ready to Experience <span class="headline-gradient">the Future?</span>
             </h2>
-            <p class="text-sm sm:text-lg text-zinc-400 max-w-xl mx-auto mb-8">
+            <p class="text-sm sm:text-lg text-zinc-600 max-w-xl mx-auto mb-8">
                 Join developers and creators working faster with Irus AI Pro. Free forever, no credit card required.
             </p>
-            <a href="{{ url_for('main.auth') }}#register" class="btn-cyber px-9 py-4 rounded-2xl font-bold text-base text-white inline-flex items-center gap-2.5 shadow-2xl shadow-indigo-500/30">
+            <a href="{{ url_for('main.auth') }}#register" class="btn-cyber px-9 py-4 rounded-full font-bold text-base text-white inline-flex items-center gap-2.5 shadow-lg">
                 <i class="fas fa-rocket text-amber-300"></i>
                 <span>Create Free Account Now</span>
                 <i class="fas fa-arrow-right text-xs"></i>
@@ -989,22 +1038,22 @@
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-zinc-800/80 bg-black/60 py-12 px-4 sm:px-6 lg:px-8 text-xs text-zinc-500">
+    <footer class="border-t border-zinc-200 bg-white py-12 px-4 sm:px-6 lg:px-8 text-xs text-zinc-500">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-7 h-7 rounded-lg object-cover" alt="Irus AI">
-                <span class="text-zinc-400 font-semibold font-display">&copy; 2026 Irus AI Pro</span>
+                <span class="text-zinc-700 font-semibold font-display">&copy; 2026 Irus AI Pro</span>
                 <span>•</span>
-                <span>Designed & Engineered by <strong class="text-zinc-300 font-semibold">Nejamul Haque</strong></span>
+                <span>Designed & Engineered by <strong class="text-black font-semibold">Nejamul Haque</strong></span>
             </div>
 
-            <div class="flex items-center gap-6 text-zinc-400">
-                <a href="#playground" class="hover:text-white transition-colors">Sandbox</a>
-                <a href="#superpowers" class="hover:text-white transition-colors">Features</a>
-                <a href="/pricing" class="hover:text-white transition-colors">Pricing</a>
-                <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
-                <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
-                <a href="https://github.com/NejamulHaque/Irus-AI" target="_blank" rel="noopener" class="hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+            <div class="flex items-center gap-6 text-zinc-600">
+                <a href="#playground" class="hover:text-black transition-colors">Sandbox</a>
+                <a href="#superpowers" class="hover:text-black transition-colors">Features</a>
+                <a href="/pricing" class="hover:text-black transition-colors">Pricing</a>
+                <a href="/privacy" class="hover:text-black transition-colors">Privacy Policy</a>
+                <a href="/terms" class="hover:text-black transition-colors">Terms of Service</a>
+                <a href="https://github.com/NejamulHaque" target="_blank" rel="noopener" class="hover:text-black transition-colors text-sm" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
@@ -1612,6 +1661,7 @@ func main() {
             const trigger = document.getElementById('cmd-trigger');
 
             const commands = [
+                { title: 'Try Irus (4 Free Messages Without Login)', icon: 'fa-sparkles text-amber-500', action: () => window.location.href = "{{ url_for('main.try_irus') }}" },
                 { title: 'Launch App / Chat', icon: 'fa-bolt text-indigo-400', action: () => window.location.href = "{{ url_for('main.auth') }}" },
                 { title: 'Test Live AI Sandbox', icon: 'fa-play text-purple-400', action: () => document.getElementById('playground').scrollIntoView({ behavior: 'smooth' }) },
                 { title: 'Run Speed Benchmark Race', icon: 'fa-flag-checkered text-amber-400', action: () => document.getElementById('benchmark').scrollIntoView({ behavior: 'smooth' }) },
@@ -1620,7 +1670,7 @@ func main() {
                 { title: 'View Developer API Docs', icon: 'fa-code text-pink-400', action: () => document.getElementById('api').scrollIntoView({ behavior: 'smooth' }) },
                 { title: 'Check Pro Pricing (₹99/mo)', icon: 'fa-crown text-amber-300', action: () => document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' }) },
                 { title: 'Toggle Audio SFX (Web Audio)', icon: 'fa-volume-high text-zinc-400', action: () => sfx.toggle() },
-                { title: 'Visit GitHub Repository', icon: 'fa-github text-white', action: () => window.open('https://github.com/NejamulHaque/Irus-AI', '_blank') }
+                { title: 'Visit GitHub (Nejamul Haque)', icon: 'fa-github text-white', action: () => window.open('https://github.com/NejamulHaque', '_blank') }
             ];
 
             function openPalette() {

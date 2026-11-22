@@ -3,17 +3,17 @@
 {% block content %}
 <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-[300] flex flex-col gap-2 pointer-events-none"></div>
 
-<div class="flex h-screen h-[100dvh] overflow-hidden bg-zinc-950 text-zinc-200">
+<div class="flex h-screen h-[100dvh] overflow-hidden bg-[var(--bg-0)] text-[var(--t-1)]">
 
     <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[40] md:hidden"></div>
 
     <!-- ============ SIDEBAR ============ -->
-    <aside id="sidebar" class="fixed md:relative w-72 flex-col border-r border-zinc-900 bg-zinc-950 z-[50] -translate-x-full md:translate-x-0 transition-transform duration-300 h-full flex">
-        <div class="p-4 border-b border-zinc-900">
+    <aside id="sidebar" class="fixed md:relative w-72 flex-col border-r border-[var(--border)] bg-[var(--bg-1)] z-[50] -translate-x-full md:translate-x-0 transition-transform duration-300 h-full flex">
+        <div class="p-4 border-b border-[var(--border)]">
             <div class="flex items-center gap-3 mb-4">
-                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-9 h-9 rounded-xl shadow-lg shadow-indigo-500/20 object-cover" alt="Irus AI">
+                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-9 h-9 rounded-xl shadow-sm object-cover" alt="Irus AI">
                 <div class="flex-1 min-w-0">
-                    <h1 class="font-bold leading-none text-white tracking-tight">Irus AI</h1>
+                    <h1 class="font-bold leading-none text-[var(--t-1)] tracking-tight">Irus AI</h1>
                     <p class="text-[10px] text-zinc-500 mt-1 font-medium uppercase tracking-wider">Pro Assistant</p>
                 </div>
                 <button id="open-memory-btn" class="w-8 h-8 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-indigo-400 transition-colors" title="Memories"><i class="fas fa-brain text-sm"></i></button>
@@ -95,19 +95,19 @@
     </aside>
 
     <!-- ============ MAIN ============ -->
-    <main class="flex-1 flex flex-col min-w-0 relative bg-zinc-950">
+    <main class="flex-1 flex flex-col min-w-0 relative bg-[var(--bg-0)]">
 
-        <div id="drag-overlay" class="hidden absolute inset-0 z-[60] bg-zinc-950/85 backdrop-blur-md border-2 border-dashed border-indigo-500 rounded-2xl m-3 flex flex-col items-center justify-center gap-3 pointer-events-none transition-all">
-            <div class="w-16 h-16 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-3xl shadow-lg shadow-indigo-500/20 animate-bounce">
+        <div id="drag-overlay" class="hidden absolute inset-0 z-[60] bg-[var(--bg-0)]/85 backdrop-blur-md border-2 border-dashed border-black dark:border-white rounded-2xl m-3 flex flex-col items-center justify-center gap-3 pointer-events-none transition-all">
+            <div class="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-black dark:text-white flex items-center justify-center text-3xl shadow-sm animate-bounce">
                 <i class="fas fa-file-arrow-up"></i>
             </div>
             <div class="text-center">
-                <p class="text-base font-bold text-white">Drop files to attach or analyze with Irus AI</p>
-                <p class="text-xs text-zinc-400 mt-1">PDF · DOCX · PPTX · Excel · CSV · Code · JSON · Markdown · TXT</p>
+                <p class="text-base font-bold text-[var(--t-1)]">Drop files to attach or analyze with Irus AI</p>
+                <p class="text-xs text-zinc-500 mt-1">PDF · DOCX · PPTX · Excel · CSV · Code · JSON · Markdown · TXT</p>
             </div>
         </div>
 
-        <header class="h-14 border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md flex items-center justify-between px-3 md:px-6 z-10">
+        <header class="h-14 border-b border-[var(--border)] bg-[var(--bg-0)]/80 backdrop-blur-md flex items-center justify-between px-3 md:px-6 z-10">
             <div class="flex items-center gap-2 md:gap-3 min-w-0 flex-1">
                 <button id="sidebar-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-400 active:scale-95 md:hidden"><i class="fas fa-bars"></i></button>
                 <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" title="Online"></span>

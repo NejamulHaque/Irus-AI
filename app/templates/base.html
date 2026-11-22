@@ -39,12 +39,12 @@
     <script>
         (function () {
             var saved = localStorage.getItem('theme');
-            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
+            // Default to light (OpenAI style) unless user explicitly saved 'dark'
+            document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
         })();
     </script>
 </head>
-<body class="bg-zinc-950 text-zinc-200">
+<body class="bg-white text-zinc-900 transition-colors duration-200">
 
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[500] focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg">Skip to content</a>
 
