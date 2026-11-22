@@ -23,6 +23,7 @@
             <div><p class="font-bold text-white leading-none">Irus AI</p><p class="text-[10px] text-zinc-500 uppercase tracking-widest mt-1">Pro Assistant</p></div>
         </a>
         <div class="flex items-center gap-3 md:gap-5 text-xs font-semibold">
+            <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
             <a href="{{ url_for('main.index') }}" class="hidden md:block text-zinc-400 hover:text-white transition-colors">Home</a>
             <a href="/pricing" class="hidden md:block text-zinc-400 hover:text-white transition-colors">Pricing</a>
             <button id="open-support-btn" class="text-amber-400 hover:text-amber-300 flex items-center gap-1.5 active:scale-95"><i class="fas fa-mug-hot"></i> Support</button>
@@ -87,6 +88,9 @@
                 </div>
                 <button class="btn btn-accent w-full">Sign In <i class="fas fa-arrow-right"></i></button>
                 <p class="text-[10px] text-zinc-600 text-center">Protected by rate limiting, hashed passwords & security headers.</p>
+                <div class="pt-3 border-t border-zinc-800/80 text-center">
+                    <p class="text-xs text-zinc-400">Want to test without signing up? <a href="{{ url_for('main.try_irus') }}" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Try Irus in Browser (4 free messages) &rarr;</a></p>
+                </div>
             </form>
 
             <!-- REGISTER -->
@@ -123,6 +127,9 @@
                 </div>
                 <button class="btn btn-accent w-full">Create Account <i class="fas fa-rocket"></i></button>
                 <p class="text-[10px] text-zinc-600 text-center">By continuing, you agree to use Irus AI responsibly.</p>
+                <div class="pt-3 border-t border-zinc-800/80 text-center">
+                    <p class="text-xs text-zinc-400">Want to test without an account? <a href="{{ url_for('main.try_irus') }}" class="text-indigo-400 hover:text-indigo-300 font-semibold underline underline-offset-2">Try Irus in Browser (4 free messages) &rarr;</a></p>
+                </div>
             </form>
         </div>
     </div>

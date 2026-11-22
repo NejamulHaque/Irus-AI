@@ -2,6 +2,10 @@
 {% block title %}Terms of Service — Irus AI{% endblock %}
 {% block content %}
 <div class="max-w-3xl mx-auto px-4 py-12">
+    <div class="flex items-center justify-between mb-8 pb-4 border-b border-zinc-800/80">
+        <a href="/" class="btn btn-ghost !min-h-0 !py-1.5 text-xs"><i class="fas fa-arrow-left"></i> Home</a>
+        <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus text-xs shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
+    </div>
     <h1 class="text-3xl font-bold text-white mb-2">Terms of Service</h1>
     <p class="text-xs text-zinc-500 mb-8">Last updated: August 25, 2026</p>
 

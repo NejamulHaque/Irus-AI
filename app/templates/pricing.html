@@ -5,8 +5,11 @@
     <div class="max-w-5xl mx-auto px-4 pt-10">
 
         <div class="flex items-center justify-between mb-10">
-            <a href="{{ url_for('main.index') }}" class="btn btn-ghost !min-h-0 !py-2 text-xs"><i class="fas fa-arrow-left"></i> Back</a>
-            <span class="badge badge-indigo"><i class="fas fa-crown"></i> Irus Pro</span>
+            <a href="{{ url_for('main.index') }}" class="btn btn-ghost !min-h-0 !py-2 text-xs"><i class="fas fa-arrow-left"></i> Home</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus text-xs shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
+                <span class="badge badge-indigo"><i class="fas fa-crown"></i> Irus Pro</span>
+            </div>
         </div>
 
         <div class="text-center mb-12">

@@ -1,0 +1,6 @@
+# Gitleaks ignore list for documentation and example placeholders
+c3a1777ae42f2e91940e5c4b272d9fc8918ec12a:app/templates/landing.html:curl-auth-header:700
+94375932bc90a4bc77c275e1d1945f7453b36627:README.md:curl-auth-header:183
+c3a1777ae42f2e91940e5c4b272d9fc8918ec12a:app/templates/landing.html:curl-auth-header:1503
+842ea9745abd3834f725a8e89b61764f5c606a0d:app/templates/api_keys.html:curl-auth-header:90
+fbcf26fd5f5a2c5f5f7bd27a331966fafaf8ac7c:app/templates/api_keys.html:curl-auth-header:55

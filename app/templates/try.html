@@ -1,0 +1,350 @@
+{% extends "base.html" %}
+{% block title %}Try Irus AI — Free Browser Trial (No Login Required){% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-white">
+
+    <!-- ============ TOP NAVBAR ============ -->
+    <header class="sticky top-0 z-40 bg-[#09090b]/80 backdrop-blur-xl border-b border-zinc-800/80 px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <a href="{{ url_for('main.index') }}" class="flex items-center gap-2.5 group">
+                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105" alt="Irus AI">
+                <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-base tracking-tight text-white">Irus</span>
+                    <span class="font-bold text-base text-zinc-400">AI</span>
+                </div>
+            </a>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-800/90 border border-zinc-700/60 text-[11px] font-medium text-zinc-300">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span>Restricted Trial</span>
+            </span>
+        </div>
+
+        <!-- Live Trial Message Counter & Auth CTAs -->
+        <div class="flex items-center gap-3">
+            <!-- Counter Pill -->
+            <div id="trial-counter-pill" class="flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/50 border border-indigo-500/30 text-xs font-medium text-indigo-300">
+                <i class="fas fa-bolt text-amber-400 text-[10px]"></i>
+                <span><strong id="trial-remaining-count">{{ remaining }}</strong> of {{ max_try }} free trial msgs left</span>
+            </div>
+
+            <!-- Sign In & Register -->
+            <a href="{{ url_for('main.auth') }}" class="text-xs font-medium text-zinc-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-zinc-800/60 transition-colors">Sign In</a>
+            <a href="{{ url_for('main.auth') }}#register" class="btn-cyber px-3.5 py-1.5 rounded-full text-xs font-semibold text-white shadow-sm flex items-center gap-1.5">
+                <span>Sign Up Free</span>
+                <i class="fas fa-arrow-right text-[9px]"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ============ RESTRICTION NOTICE BANNER ============ -->
+    <div class="bg-zinc-900/60 border-b border-zinc-800/60 px-4 py-2 text-center text-xs text-zinc-400">
+        <span class="text-amber-300 font-semibold mr-1"><i class="fas fa-info-circle mr-1"></i>Guest Browser Mode:</span>
+        Up to 4 messages free without login. Document uploads, memory & model switching require a free account.
+        <a href="{{ url_for('main.auth') }}" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2 ml-1">Unlock all features &rarr;</a>
+    </div>
+
+    <!-- ============ MAIN CHAT CONTAINER ============ -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 flex flex-col justify-between">
+
+        <!-- Message Thread -->
+        <div id="trial-thread" class="space-y-6 flex-1 overflow-y-auto pb-6">
+
+            <!-- Welcome Empty State -->
+            <div id="trial-welcome" class="text-center py-10 sm:py-16 space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-lg">
+                    <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-10 h-10 rounded-xl object-cover" alt="Irus AI">
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">How can Irus help you today?</h1>
+                <p class="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+                    Test the blazing-fast Groq LPU engine. You have <strong class="text-white">{{ remaining }} free messages</strong> left in this browser trial.
+                </p>
+
+                <!-- Prompt Suggestion Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 max-w-xl mx-auto text-left">
+                    <button class="prompt-chip p-3.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all text-xs text-zinc-300 flex items-start gap-2.5" data-prompt="Explain quantum computing in simple terms for a beginner.">
+                        <i class="fas fa-atom text-indigo-400 mt-0.5"></i>
+                        <div>
+                            <p class="font-medium text-white">Quantum Computing</p>
+                            <p class="text-zinc-500 text-[11px] mt-0.5">Explain simply for a beginner</p>
+                        </div>
+                    </button>
+                    <button class="prompt-chip p-3.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all text-xs text-zinc-300 flex items-start gap-2.5" data-prompt="Write a Python script that parses JSON data and calculates average statistics.">
+                        <i class="fas fa-code text-emerald-400 mt-0.5"></i>
+                        <div>
+                            <p class="font-medium text-white">Python Script</p>
+                            <p class="text-zinc-500 text-[11px] mt-0.5">Parse JSON & calculate stats</p>
+                        </div>
+                    </button>
+                    <button class="prompt-chip p-3.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all text-xs text-zinc-300 flex items-start gap-2.5" data-prompt="Draft a polite and persuasive email requesting a deadline extension for a project.">
+                        <i class="fas fa-envelope text-amber-400 mt-0.5"></i>
+                        <div>
+                            <p class="font-medium text-white">Professional Email</p>
+                            <p class="text-zinc-500 text-[11px] mt-0.5">Draft a courteous deadline request</p>
+                        </div>
+                    </button>
+                    <button class="prompt-chip p-3.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800/80 hover:border-zinc-700 transition-all text-xs text-zinc-300 flex items-start gap-2.5" data-prompt="What are the key architectural differences between Groq LPUs and NVIDIA GPUs?">
+                        <i class="fas fa-microchip text-cyan-400 mt-0.5"></i>
+                        <div>
+                            <p class="font-medium text-white">Groq LPU vs GPU</p>
+                            <p class="text-zinc-500 text-[11px] mt-0.5">Compare architecture & latency</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages list will be appended here -->
+            <div id="trial-messages" class="space-y-5"></div>
+        </div>
+
+        <!-- ============ INPUT BAR ============ -->
+        <div class="sticky bottom-0 bg-[#09090b]/90 backdrop-blur-md pt-3 pb-4">
+            <div class="relative bg-zinc-900/90 border border-zinc-800 rounded-2xl p-2 shadow-2xl focus-within:border-zinc-700 focus-within:ring-1 focus-within:ring-zinc-700 transition-all">
+                <textarea id="trial-input" rows="2" placeholder="Ask Irus anything (trial mode)..." class="w-full bg-transparent text-sm text-white placeholder-zinc-500 resize-none px-3 py-1.5 focus:outline-none"></textarea>
+
+                <div class="flex items-center justify-between pt-1 px-2">
+                    <!-- Feature Lock Indicators -->
+                    <div class="flex items-center gap-1.5 text-zinc-500 text-xs">
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-zinc-800/60 border border-zinc-700/40 text-[10px] text-zinc-400 cursor-not-allowed" title="Document upload is locked in guest trial. Log in to use.">
+                            <i class="fas fa-file-pdf text-zinc-500"></i> Docs (Locked)
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-zinc-800/60 border border-zinc-700/40 text-[10px] text-zinc-400 cursor-not-allowed" title="Model comparison is locked in guest trial. Log in to use.">
+                            <i class="fas fa-code-compare text-zinc-500"></i> Compare (Pro)
+                        </span>
+                    </div>
+
+                    <!-- Send Button -->
+                    <button id="trial-send-btn" aria-label="Send message" class="w-8 h-8 rounded-xl bg-white text-black hover:bg-zinc-200 active:scale-95 transition-all flex items-center justify-center font-bold shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fas fa-arrow-up text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-center text-[11px] text-zinc-500 mt-2">
+                Restricted browser trial • <a href="{{ url_for('main.auth') }}" class="text-zinc-400 hover:text-white underline">Sign in</a> for unlimited chats, vector search & persistent memory.
+            </p>
+        </div>
+    </main>
+</div>
+
+<!-- ============ TRIAL LIMIT REACHED MODAL ============ -->
+<div id="trial-limit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-pop">
+    <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl text-center space-y-5 relative">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-2xl text-amber-400">
+            <i class="fas fa-crown"></i>
+        </div>
+
+        <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Free Trial Limit Reached</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">
+                You've experienced all 4 free messages in browser trial mode. Continue chatting with unlimited messages, deep document RAG, AI image studio, and long-term memory.
+            </p>
+        </div>
+
+        <div class="bg-zinc-950/80 rounded-2xl p-4 border border-zinc-800/80 text-left space-y-2 text-xs text-zinc-300">
+            <div class="flex items-center gap-2 text-emerald-400 font-semibold mb-1">
+                <i class="fas fa-check-circle"></i> What you unlock with a free account:
+            </div>
+            <div class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Unlimited streaming conversations</div>
+            <div class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> PDF & Document vector intelligence (RAG)</div>
+            <div class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Live web search with real-time citations</div>
+            <div class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> AI Art Studio & Vision image analysis</div>
+            <div class="flex items-center gap-2"><i class="fas fa-check text-indigo-400 text-[10px]"></i> Persistent cross-device chat history</div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <a href="{{ url_for('main.auth') }}#register" class="btn-cyber flex-1 py-3 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg text-center">
+                Create Free Account
+            </a>
+            <a href="{{ url_for('main.auth') }}" class="btn-glass flex-1 py-3 rounded-xl text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white text-center">
+                Sign In
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    let remaining = {{ remaining }};
+    const maxTry = {{ max_try }};
+    const thread = document.getElementById('trial-messages');
+    const welcome = document.getElementById('trial-welcome');
+    const input = document.getElementById('trial-input');
+    const sendBtn = document.getElementById('trial-send-btn');
+    const counterText = document.getElementById('trial-remaining-count');
+    const modal = document.getElementById('trial-limit-modal');
+
+    // Sync count from localStorage if local has lower remaining
+    const localRemaining = localStorage.getItem('irus_trial_remaining');
+    if (localRemaining !== null) {
+        const parsed = parseInt(localRemaining, 10);
+        if (!isNaN(parsed) && parsed < remaining) {
+            remaining = Math.max(0, parsed);
+        }
+    }
+    updateCounterDisplay();
+
+    function updateCounterDisplay() {
+        if (counterText) counterText.textContent = remaining;
+        localStorage.setItem('irus_trial_remaining', remaining);
+        if (remaining <= 0) {
+            sendBtn.disabled = true;
+            input.disabled = true;
+            input.placeholder = "Free trial completed (4/4 messages). Sign in to continue.";
+        }
+    }
+
+    function showLimitModal() {
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    // Handle prompt suggestion chips
+    document.querySelectorAll('.prompt-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (remaining <= 0) {
+                showLimitModal();
+                return;
+            }
+            const prompt = btn.getAttribute('data-prompt');
+            if (prompt) {
+                input.value = prompt;
+                sendMessage();
+            }
+        });
+    });
+
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+
+    sendBtn.addEventListener('click', () => sendMessage());
+
+    async function sendMessage() {
+        if (remaining <= 0) {
+            showLimitModal();
+            return;
+        }
+
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Hide welcome state
+        if (welcome) welcome.style.display = 'none';
+
+        // Render user message
+        appendUserMessage(text);
+        input.value = '';
+        input.disabled = true;
+        sendBtn.disabled = true;
+
+        // Prepare assistant message bubble
+        const assistantEl = createAssistantBubble();
+        thread.appendChild(assistantEl);
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+        try {
+            const res = await fetch('/api/try-chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+
+            if (res.status === 403) {
+                remaining = 0;
+                updateCounterDisplay();
+                showLimitModal();
+                assistantEl.querySelector('.content-body').innerHTML = '<span class="text-amber-400 font-semibold">Free trial limit reached (4/4 messages). Please log in or sign up to continue chatting.</span>';
+                return;
+            }
+
+            if (!res.ok) {
+                const errData = await res.json().catch(() => ({}));
+                assistantEl.querySelector('.content-body').innerHTML = `<span class="text-red-400">Error: ${errData.error || 'Failed to generate response'}</span>`;
+                return;
+            }
+
+            // Stream response
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let accumulated = '';
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop(); // keep last incomplete line
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        try {
+                            const data = JSON.parse(line.substring(6));
+                            if (data.type === 'meta') {
+                                remaining = data.remaining;
+                                updateCounterDisplay();
+                            } else if (data.type === 'chunk') {
+                                accumulated += data.content;
+                                assistantEl.querySelector('.content-body').textContent = accumulated;
+                            } else if (data.type === 'done') {
+                                remaining = data.remaining;
+                                updateCounterDisplay();
+                                if (data.limit_reached) {
+                                    setTimeout(() => showLimitModal(), 1200);
+                                }
+                            }
+                        } catch (err) {
+                            console.error('SSE parse err:', err);
+                        }
+                    }
+                }
+            }
+        } catch (err) {
+            assistantEl.querySelector('.content-body').innerHTML = `<span class="text-red-400">Connection error: ${err.message}</span>`;
+        } finally {
+            if (remaining > 0) {
+                input.disabled = false;
+                sendBtn.disabled = false;
+                input.focus();
+            } else {
+                updateCounterDisplay();
+            }
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    }
+
+    function appendUserMessage(text) {
+        const div = document.createElement('div');
+        div.className = 'flex justify-end';
+        div.innerHTML = `
+            <div class="max-w-[85%] px-4 py-2.5 rounded-2xl bg-zinc-800 text-white text-xs sm:text-sm leading-relaxed border border-zinc-700/60 shadow-sm">
+                ${escapeHTML(text)}
+            </div>
+        `;
+        thread.appendChild(div);
+    }
+
+    function createAssistantBubble() {
+        const div = document.createElement('div');
+        div.className = 'flex items-start gap-3';
+        div.innerHTML = `
+            <img src="/static/icons/icon-192.png" class="w-7 h-7 rounded-lg object-cover mt-0.5 shadow-sm" alt="Irus AI">
+            <div class="flex-1 min-w-0 bg-zinc-900/60 border border-zinc-800/80 rounded-2xl p-4 text-xs sm:text-sm text-zinc-200 leading-relaxed shadow-sm">
+                <div class="content-body whitespace-pre-wrap"><span class="inline-block w-2 h-4 bg-indigo-400 animate-pulse"></span></div>
+            </div>
+        `;
+        return div;
+    }
+
+    function escapeHTML(str) {
+        const p = document.createElement('p');
+        p.textContent = str;
+        return p.innerHTML;
+    }
+})();
+</script>
+{% endblock %}

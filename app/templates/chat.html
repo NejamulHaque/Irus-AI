@@ -121,6 +121,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>{{ config.get('AI_PROVIDER', 'groq')|upper }} LPU 820 TPS</span>
                 </div>
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1 !px-2.5 text-[11px] shadow-sm hidden sm:inline-flex" title="Open Guest Browser Trial"><i class="fas fa-sparkles text-amber-500 text-[9px]"></i><span>Try Irus</span></a>
                 <button id="image-studio-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-pink-400 hover:text-pink-300 transition-colors active:scale-95" title="🎨 AI Creative Image Studio"><i class="fas fa-palette text-xs"></i></button>
                 <button id="sfx-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Audio Effects"><i id="sfx-icon" class="fas fa-volume-high text-xs text-indigo-400"></i></button>
                 <button id="shortcuts-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Shortcuts (?)"><i class="fas fa-keyboard text-xs"></i></button>

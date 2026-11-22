@@ -15,7 +15,7 @@ from werkzeug.utils import secure_filename
 
 from flask import (
     Blueprint, render_template, request, redirect, url_for, flash,
-    Response, jsonify, current_app, make_response
+    Response, jsonify, current_app, make_response, session
 )
 from flask_login import login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -299,6 +299,112 @@ def index():
         db.session.add(conversation)
         db.session.commit()
     return redirect(url_for('main.chat', conversation_id=conversation.id))
+
+
+# -----------------------
+# Try Irus (Restricted Browser-Only Trial, 3-4 Free Messages Without Login)
+# -----------------------
+
+@main.route('/try')
+def try_irus():
+    """Restricted browser-only try mode: 4 free messages without login."""
+    try_count = session.get('try_count', 0)
+    remaining = max(0, 4 - try_count)
+    return render_template('try.html', try_count=try_count, remaining=remaining, max_try=4)
+
+
+@main.route('/api/try-status', methods=['GET'])
+def try_status():
+    """Return trial usage status for guests."""
+    try_count = session.get('try_count', 0)
+    remaining = max(0, 4 - try_count)
+    return jsonify({
+        'used': try_count,
+        'total': 4,
+        'remaining': remaining,
+        'limit_reached': try_count >= 4
+    })
+
+
+@main.route('/api/try-chat', methods=['POST'])
+@limiter.limit("20 per minute")
+def try_chat():
+    """Streaming AI response for browser trial visitors (up to 4 messages)."""
+    try_count = session.get('try_count', 0)
+    if try_count >= 4:
+        return jsonify({
+            'error': 'Free trial limit reached (4/4 messages used). Please sign up or log in to continue.',
+            'limit_reached': True,
+            'remaining': 0,
+            'total': 4
+        }), 403
+
+    data = request.get_json(silent=True) or {}
+    message_text = (data.get('message') or '').strip()
+
+    if not message_text:
+        return jsonify({'error': 'Message cannot be empty.'}), 400
+
+    if len(message_text) > 1200:
+        return jsonify({'error': 'Trial messages are limited to 1,200 characters. Sign up to send longer messages.'}), 400
+
+    # Increment trial count in session
+    used_count = try_count + 1
+    session['try_count'] = used_count
+    session.modified = True
+    remaining = max(0, 4 - used_count)
+
+    def sse(payload):
+        return f"data: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+    def generate_try_stream():
+        yield sse({
+            'type': 'meta',
+            'used': used_count,
+            'remaining': remaining,
+            'limit_reached': remaining == 0,
+            'total': 4
+        })
+
+        creator = ai_service.creator_reply(message_text)
+        if creator:
+            for piece in [creator[i:i + 32] for i in range(0, len(creator), 32)]:
+                yield sse({'type': 'chunk', 'content': piece})
+        else:
+            ai_messages = [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are Irus AI, an elite, ultra-fast AI assistant engineered by Nejamul Haque. "
+                        "You provide crystal-clear, intelligent, beautifully structured answers with Markdown formatting. "
+                        "You are currently answering in a guest browser trial session. Keep responses helpful, sharp, and concise."
+                    )
+                },
+                {"role": "user", "content": message_text}
+            ]
+            try:
+                for chunk in ai_service.stream_chat(ai_messages, model_override=DEFAULT_MODEL):
+                    yield sse({'type': 'chunk', 'content': chunk})
+            except Exception as e:
+                yield sse({'type': 'chunk', 'content': f"\n\n[AI error: {e}]"})
+
+        yield sse({
+            'type': 'done',
+            'used': used_count,
+            'remaining': remaining,
+            'limit_reached': remaining == 0,
+            'total': 4
+        })
+
+    return Response(
+        generate_try_stream(),
+        mimetype='text/event-stream',
+        headers={
+            'Cache-Control': 'no-cache',
+            'X-Accel-Buffering': 'no',
+            'Connection': 'keep-alive'
+        }
+    )
 
 
 # -----------------------

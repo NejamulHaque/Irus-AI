@@ -6,6 +6,7 @@ description = "Docs and UI templates contain example credentials only"
 paths = [
     '''README\.md''',
     '''app/templates/api_keys\.html''',
+    '''app/templates/landing\.html''',
     '''SECURITY\.md''',
 ]
 

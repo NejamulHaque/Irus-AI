@@ -213,10 +213,16 @@
                     <kbd class="font-mono text-[10px] bg-zinc-800/80 px-1.5 py-0.5 rounded border border-zinc-700">⌘K</kbd>
                 </button>
 
+                <!-- Try Irus Button (Home bar CTA: 4 free messages without login) -->
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus shadow-lg shadow-white/10 active:scale-95">
+                    <i class="fas fa-sparkles text-amber-500 text-[10px]"></i>
+                    <span>Try Irus</span>
+                </a>
+
                 <!-- Auth Buttons -->
-                <a href="{{ url_for('main.auth') }}" class="hidden sm:inline-flex btn-glass px-4 py-2 rounded-xl text-xs font-semibold text-zinc-200 hover:text-white">Sign In</a>
-                <a href="{{ url_for('main.auth') }}#register" class="btn-cyber px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5">
-                    <span>Launch App</span>
+                <a href="{{ url_for('main.auth') }}" class="hidden sm:inline-flex btn-glass px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-200 hover:text-white">Sign In</a>
+                <a href="{{ url_for('main.auth') }}#register" class="hidden md:inline-flex btn-cyber px-4 py-2 rounded-xl text-xs font-bold text-white items-center gap-1.5">
+                    <span>Sign Up Free</span>
                     <i class="fas fa-arrow-right text-[10px]"></i>
                 </a>
 
@@ -230,6 +236,7 @@
         <!-- Mobile Drawer -->
         <div id="mobile-drawer" class="lg:hidden absolute top-full left-0 right-0 glass-nav border-t border-zinc-800/60 p-5 space-y-3 shadow-2xl">
             <div class="grid grid-cols-2 gap-2 text-xs font-medium text-zinc-300">
+                <a href="{{ url_for('main.try_irus') }}" class="col-span-2 p-3 rounded-xl bg-white text-zinc-950 font-bold flex items-center justify-center gap-2 shadow-lg"><i class="fas fa-sparkles text-amber-500"></i> Try Irus (4 Free Messages)</a>
                 <a href="#playground" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-play text-indigo-400"></i> Live Sandbox</a>
                 <a href="#superpowers" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-wand-magic-sparkles text-purple-400"></i> Superpowers</a>
                 <a href="#benchmark" class="p-2.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-800 flex items-center gap-2 mobile-link"><i class="fas fa-bolt text-amber-400"></i> Speed Race</a>
@@ -271,18 +278,19 @@
 
             <!-- Hero Action Controls -->
             <div class="flex flex-wrap items-center justify-center gap-3.5 mb-12 pointer-events-auto">
-                <a href="{{ url_for('main.auth') }}" class="btn-cyber px-7 py-3.5 rounded-2xl font-bold text-sm text-white flex items-center gap-2.5 shadow-xl shadow-indigo-500/30">
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !px-7 !py-3.5 !text-sm font-bold shadow-xl shadow-white/10 flex items-center gap-2.5 active:scale-95 transition-all">
+                    <i class="fas fa-sparkles text-amber-500"></i>
+                    <span>Try Irus Free</span>
+                    <span class="text-[10px] font-semibold bg-zinc-200 text-zinc-900 px-2 py-0.5 rounded-full ml-1">4 Free Msgs</span>
+                </a>
+                <a href="{{ url_for('main.auth') }}" class="btn-cyber px-6 py-3.5 rounded-full font-bold text-sm text-white flex items-center gap-2 shadow-lg shadow-indigo-500/20">
                     <i class="fas fa-bolt text-amber-300"></i>
-                    <span>Launch Irus AI Free</span>
+                    <span>Sign In to Full App</span>
                     <i class="fas fa-arrow-right text-xs opacity-80"></i>
                 </a>
-                <a href="#playground" class="btn-glass px-6 py-3.5 rounded-2xl font-semibold text-sm text-zinc-200 hover:text-white flex items-center gap-2">
-                    <i class="fas fa-gamepad text-indigo-400"></i>
-                    <span>Test Interactive Sandbox</span>
-                </a>
-                <a href="#benchmark" class="btn-glass px-5 py-3.5 rounded-2xl font-semibold text-sm text-zinc-300 hover:text-amber-400 flex items-center gap-2">
-                    <i class="fas fa-flag-checkered text-amber-400"></i>
-                    <span>Speed Race</span>
+                <a href="#playground" class="btn-glass px-5 py-3.5 rounded-full font-semibold text-sm text-zinc-200 hover:text-white flex items-center gap-2">
+                    <i class="fas fa-terminal text-indigo-400"></i>
+                    <span>Interactive Sandbox</span>
                 </a>
             </div>
 
@@ -387,11 +395,13 @@
             <!-- Bottom Playground CTA -->
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-zinc-400">
                 <div class="flex items-center gap-2">
-                    <i class="fas fa-shield-halved text-indigo-400"></i>
-                    <span>Simulated in browser • Full multimodal engine active in main app</span>
+                    <i class="fas fa-sparkles text-amber-400"></i>
+                    <span>Guest Browser Trial: 4 free messages without login • Text responses only</span>
                 </div>
-                <a href="{{ url_for('main.auth') }}#register" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1">
-                    Open Full Command Center <i class="fas fa-chevron-right text-[10px]"></i>
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1.5 !px-4 text-xs font-bold text-black bg-white hover:bg-zinc-200 shadow-md flex items-center gap-1.5">
+                    <i class="fas fa-sparkles text-amber-500"></i>
+                    <span>Try Irus Dedicated Mode</span>
+                    <i class="fas fa-arrow-right text-[10px]"></i>
                 </a>
             </div>
         </div>

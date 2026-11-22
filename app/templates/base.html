@@ -6,7 +6,7 @@
     <title>{% block title %}Irus AI — Your Personal AI Command Center{% endblock %}</title>
     <meta name="description" content="Irus AI is a free multimodal AI assistant: streaming chat, live web search, document analysis, vision, image generation and long-term memory. Built by Nejamul Haque.">
     <meta name="author" content="Nejamul Haque">
-    <meta name="robots" content="noindex, nofollow">
+    {% block robots %}<meta name="robots" content="index, follow">{% endblock %}
     <link rel="canonical" href="{{ request.base_url }}">
     <meta property="og:site_name" content="Irus AI">
     <meta property="og:type" content="website">
