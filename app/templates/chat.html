@@ -122,22 +122,19 @@
                     <span>{{ config.get('AI_PROVIDER', 'groq')|upper }} LPU 820 TPS</span>
                 </div>
                 <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1 !px-2.5 text-[11px] shadow-sm hidden sm:inline-flex" title="Open Guest Browser Trial"><i class="fas fa-sparkles text-amber-500 text-[9px]"></i><span>Try Irus</span></a>
-                <button id="image-studio-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-pink-400 hover:text-pink-300 transition-colors active:scale-95" title="🎨 AI Creative Image Studio"><i class="fas fa-palette text-xs"></i></button>
-                <button id="sfx-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Audio Effects"><i id="sfx-icon" class="fas fa-volume-high text-xs text-indigo-400"></i></button>
-                <button id="shortcuts-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Shortcuts (?)"><i class="fas fa-keyboard text-xs"></i></button>
-                <button id="theme-toggle" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Theme"><i class="fas fa-sun text-xs sun-icon"></i><i class="fas fa-moon text-xs moon-icon"></i></button>
-                <button id="share-chat-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Share"><i class="fas fa-share-nodes text-xs"></i></button>
-                <button id="export-chat-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-900 flex items-center justify-center text-zinc-500 hover:text-white transition-colors active:scale-95" title="Export Markdown"><i class="fas fa-download text-xs"></i></button>
+                <button id="shortcuts-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95" title="Shortcuts (?)"><i class="fas fa-keyboard text-xs"></i></button>
+                <button id="share-chat-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95" title="Share"><i class="fas fa-share-nodes text-xs"></i></button>
+                <button id="export-chat-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95" title="Export Markdown"><i class="fas fa-download text-xs"></i></button>
             </div>
         </header>
 
-        <div id="chat-box" class="flex-1 overflow-y-auto px-3 md:px-8 py-4 md:py-6 pb-56 md:pb-72 space-y-4 md:space-y-8 custom-scrollbar">
+        <div id="chat-box" class="flex-1 overflow-y-auto px-3 md:px-8 py-4 md:py-6 pb-36 md:pb-44 space-y-4 md:space-y-6 custom-scrollbar">
             {% for message in messages %}
                 <div class="message-row group flex gap-3 max-w-4xl mx-auto {% if message.role == 'user' %}justify-end{% else %}justify-start{% endif %}" data-message-id="{{ message.id }}" data-role="{{ message.role }}">
                     {% if message.role == 'assistant' %}
                     <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="msg-avatar mt-5" alt="Irus AI">
                     {% endif %}
-                    <div class="flex flex-col max-w-[88%] md:max-w-[78%] min-w-0 {% if message.role == 'user' %}items-end{% endif %}">
+                    <div class="flex flex-col max-w-[92%] sm:max-w-[86%] md:max-w-[78%] min-w-0 {% if message.role == 'user' %}items-end{% endif %}">
                         <div class="msg-head {% if message.role == 'user' %}flex-row-reverse{% endif %}">
                             <span>{{ 'You' if message.role == 'user' else 'Irus' }}</span>
                             <span class="dot"></span>
@@ -174,20 +171,23 @@
 
                     <!-- Superpower Mode Launchers -->
                     <div class="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-2xl">
-                        <button onclick="usePrompt('Write an optimized LRU Cache in Python with O(1) ops and type hints')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95">
-                            <i class="fas fa-bolt text-indigo-400 text-[11px]"></i><span>Code Architecture</span>
+                        <button onclick="usePrompt('Write an optimized LRU Cache in Python with O(1) ops and type hints')" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-bolt text-indigo-500 text-[11px]"></i><span>Code Architecture</span>
                         </button>
-                        <button onclick="triggerSearchPrompt()" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95">
-                            <i class="fas fa-globe text-blue-400 text-[11px]"></i><span>Live Web Search</span>
+                        <button onclick="triggerSearchPrompt()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-globe text-blue-500 text-[11px]"></i><span>Live Web Search</span>
                         </button>
-                        <button onclick="triggerDocUpload()" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95">
-                            <i class="fas fa-file-pdf text-purple-400 text-[11px]"></i><span>Document RAG</span>
+                        <button onclick="triggerDocUpload()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-file-pdf text-purple-500 text-[11px]"></i><span>Document RAG</span>
                         </button>
-                        <button onclick="triggerImagePrompt()" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95">
-                            <i class="fas fa-palette text-pink-400 text-[11px]"></i><span>AI Image Studio</span>
+                        <button onclick="triggerImagePrompt()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-palette text-pink-500 text-[11px]"></i><span>AI Image Studio</span>
                         </button>
-                        <button onclick="usePrompt('Explain Quantum Entanglement and its applications in cryptography in simple terms')" class="px-3 py-1.5 rounded-xl bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95">
-                            <i class="fas fa-brain text-emerald-400 text-[11px]"></i><span>Deep Reasoning</span>
+                        <button onclick="triggerVideoPrompt()" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-video text-amber-500 text-[11px]"></i><span>Video Generation</span>
+                        </button>
+                        <button onclick="usePrompt('Explain Quantum Entanglement and its applications in cryptography in simple terms')" class="px-3 py-1.5 rounded-xl bg-[var(--bg-1)] hover:bg-[var(--bg-2)] border border-[var(--border)] text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-all lift active:scale-95 shadow-sm">
+                            <i class="fas fa-brain text-emerald-500 text-[11px]"></i><span>Deep Reasoning</span>
                         </button>
                     </div>
 
@@ -236,68 +236,146 @@
         <button id="scroll-bottom-btn" class="hidden absolute bottom-44 md:bottom-52 left-1/2 -translate-x-1/2 z-30 w-9 h-9 rounded-full bg-zinc-800/90 backdrop-blur-md border border-zinc-700 text-zinc-300 hover:text-white hover:bg-zinc-700 shadow-2xl items-center justify-center transition-all active:scale-95" title="Jump to latest"><i class="fas fa-arrow-down text-xs"></i></button>
 
         <!-- ============ FLOATING INPUT ============ -->
-        <div class="absolute bottom-0 left-0 right-0 p-2 md:p-4 lg:p-6 bg-gradient-to-t from-zinc-950 via-zinc-950/95 to-transparent pointer-events-none flex justify-center z-10" style="padding-bottom: calc(env(safe-area-inset-bottom) + 8px);">
+        <div class="chat-input-gradient-wrapper absolute bottom-0 left-0 right-0 p-2 md:p-4 lg:p-6 pointer-events-none flex justify-center z-20" style="padding-bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));">
             <div class="max-w-3xl w-full pointer-events-auto relative">
 
                 <!-- Active Capabilities Dynamic Badges Strip -->
                 <div id="active-caps-bar" class="hidden mb-2 flex flex-wrap items-center gap-2 px-1">
-                    <span id="cap-web" class="hidden capability-chip bg-blue-500/15 border border-blue-500/30 text-blue-300 cursor-pointer hover:bg-blue-500/25 transition-colors">
+                    <span id="cap-web" class="hidden capability-chip bg-blue-500/15 border border-blue-500/30 text-blue-400 cursor-pointer hover:bg-blue-500/25 transition-colors">
                         <i class="fas fa-globe text-[10px]"></i><span>Live Web Search Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
-                    <span id="cap-doc" class="hidden capability-chip bg-purple-500/15 border border-purple-500/30 text-purple-300 transition-colors flex items-center gap-1.5">
+                    <span id="cap-doc" class="hidden capability-chip bg-purple-500/15 border border-purple-500/30 text-purple-400 transition-colors flex items-center gap-1.5">
                         <i id="cap-doc-icon" class="fas fa-file-lines text-[10px]"></i>
                         <span id="cap-doc-name" class="font-medium truncate max-w-[140px]">Document Active</span>
                         <button id="doc-summary-trigger" class="ml-1 px-1.5 py-0.5 rounded-md bg-purple-500/30 hover:bg-purple-500/50 text-purple-200 text-[9px] font-bold flex items-center gap-1 transition-colors" title="Instant AI Summary & Key Takeaways"><i class="fas fa-bolt text-amber-300 text-[8px]"></i>Summary</button>
                         <button id="cap-doc-close" class="hover:text-white p-0.5 ml-0.5"><i class="fas fa-xmark text-[9px]"></i></button>
                     </span>
-                    <span id="cap-image" class="hidden capability-chip bg-pink-500/15 border border-pink-500/30 text-pink-300 cursor-pointer hover:bg-pink-500/25 transition-colors">
+                    <span id="cap-image" class="hidden capability-chip bg-pink-500/15 border border-pink-500/30 text-pink-400 cursor-pointer hover:bg-pink-500/25 transition-colors">
                         <i class="fas fa-palette text-[10px]"></i><span>Photorealistic 8K Image Mode Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
-                    <span id="cap-compare" class="hidden capability-chip bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 cursor-pointer hover:bg-emerald-500/25 transition-colors">
+                    <span id="cap-compare" class="hidden capability-chip bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 cursor-pointer hover:bg-emerald-500/25 transition-colors">
                         <i class="fas fa-code-branch text-[10px]"></i><span>Model Compare Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
+                    </span>
+                    <span id="cap-video" class="hidden capability-chip bg-amber-500/15 border border-amber-500/30 text-amber-400 cursor-pointer hover:bg-amber-500/25 transition-colors">
+                        <i class="fas fa-video text-[10px]"></i><span>Cinematic Video Mode Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
                 </div>
 
-                <div id="slash-menu" class="hidden absolute bottom-full mb-2 left-0 right-0 z-30 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
-                    <div class="px-4 py-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest border-b border-zinc-800">Commands</div>
+                <div id="slash-menu" class="hidden absolute bottom-full mb-2 left-0 right-0 z-30 bg-[var(--bg-0)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl">
+                    <div class="px-4 py-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest border-b border-[var(--border)]">Commands</div>
                     <div id="slash-menu-list" class="p-2 space-y-1 max-h-64 overflow-y-auto custom-scrollbar"></div>
                 </div>
 
                 <div id="image-preview-wrap" class="hidden mb-2 flex items-center gap-2">
                     <div class="relative">
-                        <img id="image-preview" class="w-14 h-14 rounded-xl object-cover border border-zinc-700" alt="preview">
-                        <button id="image-remove" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center active:scale-95"><i class="fas fa-xmark"></i></button>
+                        <img id="image-preview" class="w-14 h-14 rounded-xl object-cover border border-zinc-300 dark:border-zinc-700 shadow-sm" alt="preview">
+                        <button id="image-remove" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center active:scale-95 shadow"><i class="fas fa-xmark"></i></button>
                     </div>
-                    <span class="text-[10px] text-zinc-500">Image attached — Irus will analyze it with Computer Vision 👁️</span>
+                    <span class="text-[11px] text-zinc-500 font-medium">Image attached — Irus will analyze it with Computer Vision 👁️</span>
                 </div>
 
                 <!-- 🔊 Speak Bar with Language Selector -->
-                <div id="speak-bar" class="hidden mb-2 items-center gap-2 md:gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/90 backdrop-blur-xl px-3 py-2">
+                <div id="speak-bar" class="hidden mb-2 items-center gap-2 md:gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-1)] backdrop-blur-xl px-3 py-2 shadow-lg">
                     <i class="fas fa-volume-up text-indigo-400 animate-pulse flex-shrink-0"></i>
                     <span class="hidden sm:block text-[10px] font-bold text-zinc-500 uppercase tracking-widest flex-shrink-0">Speaking</span>
-                    <div class="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                    <div class="flex-1 h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
                         <div id="speak-progress" class="h-full w-0 bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-200"></div>
                     </div>
-                    <button id="voice-lang-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-800 flex items-center justify-center active:scale-95 flex-shrink-0" title="Language (EN / IN / Hindi)"></button>
-                    <button id="voice-gender-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-800 flex items-center justify-center active:scale-95 flex-shrink-0" title="Switch voice (male/female)"><i id="voice-gender-icon" class="fas fa-venus text-pink-400"></i></button>
-                    <button id="speak-stop-btn" class="w-9 h-9 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 flex items-center justify-center active:scale-95 flex-shrink-0" title="Stop speaking"><i class="fas fa-stop text-xs"></i></button>
+                    <button id="voice-lang-btn" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 flex items-center justify-center active:scale-95 flex-shrink-0 text-xs text-zinc-600 dark:text-zinc-300 font-bold" title="Language (EN / IN / Hindi)"></button>
+                    <button id="voice-gender-btn" class="w-8 h-8 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 flex items-center justify-center active:scale-95 flex-shrink-0" title="Switch voice (male/female)"><i id="voice-gender-icon" class="fas fa-venus text-pink-400"></i></button>
+                    <button id="speak-stop-btn" class="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 flex items-center justify-center active:scale-95 flex-shrink-0" title="Stop speaking"><i class="fas fa-stop text-xs"></i></button>
                 </div>
 
-                <div class="relative bg-zinc-900/90 border border-zinc-800 rounded-2xl md:rounded-3xl shadow-2xl shadow-black/50 backdrop-blur-xl p-1.5 md:p-2 flex flex-wrap items-end gap-1 md:gap-2 focus-within:border-indigo-500/50 transition-all">
-                    <textarea id="message-input" rows="1" placeholder='Message Irus... ( type "/" for commands )' class="-order-1 md:order-none w-full md:w-auto md:flex-1 bg-transparent border-none px-1.5 md:px-2 py-2 md:py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none resize-none max-h-32 md:max-h-40 custom-scrollbar"></textarea>
-                    <button id="enhance-prompt-btn" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-amber-400 transition-colors flex-shrink-0 active:scale-95" title="🪄 AI Prompt Enhancer (Polish your prompt)"><i class="fas fa-wand-magic-sparkles text-sm"></i></button>
-                    <button id="upload-doc-btn-mobile" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-indigo-400 transition-colors flex-shrink-0 active:scale-95" title="Upload Document (PDF, DOCX, PPT, Excel, Code, TXT)"><i class="fas fa-paperclip text-sm"></i></button>
-                    <button id="upload-image-btn" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-purple-400 transition-colors flex-shrink-0 active:scale-95" title="Attach image (Vision)"><i class="fas fa-image text-sm"></i></button>
+                <!-- ChatGPT / Gemini style Unified Prompt Capsule -->
+                <div class="relative bg-[var(--bg-1)] border border-[var(--border)] rounded-2xl md:rounded-3xl shadow-xl shadow-black/5 dark:shadow-black/30 backdrop-blur-xl p-2 flex items-end gap-1.5 md:gap-2 focus-within:border-zinc-400 dark:focus-within:border-zinc-600 transition-all">
+                    
+                    <!-- Dropdown Trigger (+ Button) -->
+                    <div class="relative flex-shrink-0">
+                        <button id="plus-menu-btn" type="button" class="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-800 transition-colors active:scale-95" title="Add features, documents & tools" aria-label="Add features, documents & tools">
+                            <i class="fas fa-plus text-sm"></i>
+                        </button>
+
+                        <!-- Popup Dropdown Menu -->
+                        <div id="plus-dropdown-menu" class="hidden absolute bottom-full left-0 mb-3 w-64 md:w-72 bg-[var(--bg-0)] border border-[var(--border)] rounded-2xl shadow-2xl p-2 z-50 animate-pop backdrop-blur-xl">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-3 py-1.5">Capabilities & Tools</div>
+                            
+                            <button type="button" id="menu-upload-doc" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-file-lines"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Upload Document</p>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">PDF, DOCX, Code, TXT</p>
+                                </div>
+                            </button>
+
+                            <button type="button" id="menu-attach-image" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-image"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Attach Image</p>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">Analyze with Vision 👁️</p>
+                                </div>
+                            </button>
+
+                            <button type="button" id="menu-web-search" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-globe"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Live Web Search</p>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">Browse live web & citations</p>
+                                </div>
+                                <span id="menu-web-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">OFF</span>
+                            </button>
+
+                            <button type="button" id="menu-compare-model" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-code-compare"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Compare Model</p>
+                                        {% if not current_user.is_pro %}<span class="badge badge-indigo text-[8px] !py-0"><i class="fas fa-crown"></i> PRO</span>{% endif %}
+                                    </div>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">Side-by-side LLM answers</p>
+                                </div>
+                                <span id="menu-compare-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">OFF</span>
+                            </button>
+
+                            <button type="button" id="menu-image-gen" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-wand-magic-sparkles"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Image Generation</p>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">Neural Flux 8K realism</p>
+                                </div>
+                            </button>
+
+                            <button type="button" id="menu-video-gen" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-video"></i></div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Video Generation</p>
+                                    <p class="text-[10px] text-zinc-400 leading-tight">Cinematic prompt & motion</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Clean Message Textarea -->
+                    <textarea id="message-input" rows="1" placeholder='Message Irus...' class="flex-1 bg-transparent border-none px-2 py-2 md:py-2.5 text-base md:text-sm text-[var(--t-1)] placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none resize-none max-h-36 md:max-h-44 custom-scrollbar"></textarea>
+
+                    <!-- Hidden inputs & legacy triggers for compatibility -->
                     <input type="file" id="image-input" class="hidden" accept="image/*">
-                    <button id="mic-btn" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-indigo-400 transition-colors flex-shrink-0 active:scale-95" title="Voice Input"><i class="fas fa-microphone text-sm"></i></button>
-                    <button id="web-search-btn" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 transition-colors flex-shrink-0 active:scale-95" title="Live web search"><i class="fas fa-globe text-sm"></i></button>
-                    <button id="compare-btn" class="w-10 h-10 rounded-full hover:bg-zinc-800 flex items-center justify-center text-zinc-500 transition-colors flex-shrink-0 active:scale-95 {% if not current_user.is_pro %}opacity-40 cursor-not-allowed{% endif %}" title="{% if current_user.is_pro %}Compare models{% else %}Pro feature — upgrade to unlock{% endif %}" {% if not current_user.is_pro %}disabled{% endif %}><i class="fas fa-code-branch text-sm"></i>{% if not current_user.is_pro %}<i class="fas fa-crown text-[8px] text-amber-400 absolute -top-1 -right-1"></i>{% endif %}</button>
-                    <button id="stop-btn" class="hidden w-10 h-10 rounded-full bg-red-500/20 text-red-400 hover:bg-red-500/30 flex items-center justify-center flex-shrink-0 active:scale-95" title="Stop"><i class="fas fa-stop text-xs"></i></button>
-                    <button id="send-btn" class="ml-auto md:ml-0 w-10 h-10 rounded-full bg-white text-black hover:bg-zinc-200 flex items-center justify-center flex-shrink-0 active:scale-95 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" title="Send" disabled><i class="fas fa-arrow-up text-xs font-bold"></i></button>
+                    <button id="web-search-btn" class="hidden"></button>
+                    <button id="compare-btn" class="hidden"></button>
+                    <button id="upload-doc-btn-mobile" class="hidden"></button>
+                    <button id="upload-image-btn" class="hidden"></button>
+
+                    <!-- Action Buttons Group (Prompt Polish, Voice, Stop, Send) -->
+                    <div class="flex items-center gap-1 md:gap-1.5 flex-shrink-0 mb-0.5">
+                        <button id="enhance-prompt-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors active:scale-95" title="🪄 AI Prompt Enhancer"><i class="fas fa-wand-magic-sparkles text-sm"></i></button>
+                        <button id="mic-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors active:scale-95" title="Voice Input"><i class="fas fa-microphone text-sm"></i></button>
+                        <button id="stop-btn" class="hidden w-9 h-9 md:w-10 md:h-10 rounded-full bg-red-500 text-white hover:bg-red-600 flex items-center justify-center active:scale-95 transition-all shadow-sm" title="Stop response"><i class="fas fa-stop text-xs"></i></button>
+                        <button id="send-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-black text-white dark:bg-white dark:text-black hover:opacity-90 flex items-center justify-center active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-sm" title="Send message" disabled><i class="fas fa-arrow-up text-sm font-bold"></i></button>
+                    </div>
                 </div>
-                <div class="flex items-center justify-center gap-3 mt-2 md:mt-3">
-                    <span id="char-count" class="hidden text-[9px] text-zinc-600 font-mono"></span>
-                    <p class="text-center text-[9px] md:text-[10px] text-zinc-600 font-medium">Irus AI can make mistakes. Verify important information.</p>
+
+                <div class="flex items-center justify-center gap-3 mt-2 md:mt-2.5">
+                    <span id="char-count" class="hidden text-[9px] text-zinc-400 font-mono"></span>
+                    <p class="text-center text-[10px] md:text-[11px] text-zinc-500 font-medium">Irus AI can make mistakes. Verify important information.</p>
                 </div>
             </div>
         </div>
@@ -631,28 +709,40 @@
       letter-spacing: .1em; text-transform: uppercase; color: var(--t-4); margin: 0 .3rem .4rem; }
     .msg-head .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
     .msg-head .message-meta { display: inline-flex; align-items: center; gap: .25rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
-    .msg-bubble { position: relative; padding: .95rem 1.15rem; border-radius: 1.25rem; line-height: 1.75;
-      word-break: break-word; transition: box-shadow .25s ease, border-color .25s ease; }
-    .msg-bubble.ai { background: linear-gradient(180deg, rgba(24,24,27,.92), rgba(24,24,27,.7));
-      border: 1px solid rgba(63,63,70,.55); border-top-left-radius: .4rem; backdrop-filter: blur(10px); color: var(--t-2); }
-    [data-theme="light"] .msg-bubble.ai { background: #fff; border-color: #e4e4e7; box-shadow: 0 4px 18px -8px rgba(0,0,0,.08); }
+    .msg-bubble { position: relative; padding: .85rem 1.15rem; border-radius: 1.25rem; line-height: 1.7;
+      word-break: break-word; overflow-wrap: break-word; box-sizing: border-box; max-width: 100%; transition: box-shadow .25s ease, border-color .25s ease; }
+    .msg-bubble.ai { background: var(--bg-1);
+      border: 1px solid var(--border); border-top-left-radius: .4rem; backdrop-filter: blur(10px); color: var(--t-1); }
+    [data-theme="light"] .msg-bubble.ai { background: #fff !important; border-color: #e4e4e7 !important; color: #09090b !important; box-shadow: 0 4px 18px -8px rgba(0,0,0,.06); }
     .msg-bubble.user { background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%); color: #fff;
       border-top-right-radius: .4rem; box-shadow: 0 12px 28px -14px rgba(99,102,241,.6); }
-    .message-row:hover .msg-bubble.ai { border-color: rgba(99,102,241,.35); box-shadow: 0 10px 34px -18px rgba(99,102,241,.35); }
+    .message-row:hover .msg-bubble.ai { border-color: rgba(99,102,241,.35); box-shadow: 0 10px 34px -18px rgba(99,102,241,.2); }
     .message-row:hover .msg-bubble.user { box-shadow: 0 14px 34px -14px rgba(99,102,241,.75); }
     .msg-bubble.user ::selection { background: rgba(255,255,255,.3); }
     .msg-bubble.user p code { background: rgba(255,255,255,.18); color: #fff; }
-    .message-content { font-size: .9rem; }
+    .message-content { font-size: .92rem; line-height: 1.7; word-break: break-word; overflow-wrap: break-word; }
     .message-content blockquote { border-left: 3px solid var(--accent); padding: .4rem .9rem; margin: .8rem 0;
-      background: rgba(99,102,241,.07); border-radius: 0 .6rem .6rem 0; color: var(--t-3); }
+      background: rgba(99,102,241,.07); border-radius: 0 .6rem .6rem 0; color: var(--t-2); }
     .message-content hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
-    .message-content a { transition: color .15s; }
-    .message-content a:hover { color: #a5b4fc; }
-    .message-content li { margin: .25rem 0; }
+    .message-content a { color: #6366f1; text-decoration: underline; text-underline-offset: 3px; transition: color .15s; }
+    .message-content a:hover { color: #818cf8; }
+    .message-content li { margin: .3rem 0; }
     .message-content li::marker { color: var(--accent); }
-    .message-actions { gap: .3rem !important; margin-top: .45rem; }
-    .message-actions button { padding: .3rem .55rem; border-radius: .6rem; border: 1px solid transparent; }
+    .message-actions { gap: .35rem !important; margin-top: .45rem; opacity: .88 !important; }
+    .message-actions button { padding: .3rem .55rem; border-radius: .6rem; border: 1px solid transparent; min-height: 28px; }
     .message-actions button:hover { background: var(--bg-2); border-color: var(--border); color: var(--t-1) !important; }
+    .conversation-item .move-to-folder-btn,
+    .conversation-item .rename-chat-btn,
+    .conversation-item .delete-chat-btn,
+    .delete-folder-btn,
+    .summary-doc-btn,
+    .delete-doc-btn { opacity: 0.8 !important; display: inline-flex !important; }
+    .conversation-item:hover .move-to-folder-btn,
+    .conversation-item:hover .rename-chat-btn,
+    .conversation-item:hover .delete-chat-btn,
+    .delete-folder-btn:hover,
+    .summary-doc-btn:hover,
+    .delete-doc-btn:hover { opacity: 1 !important; }
     header button { border: 1px solid transparent !important; outline: none !important; box-shadow: none !important; }
     header button:focus, header button:focus-visible { outline: none !important; box-shadow: none !important; border-color: transparent !important; }
     [data-theme="light"] header button:hover { background-color: #f4f4f5 !important; color: #18181b !important; }
@@ -662,6 +752,9 @@
     [data-theme="light"] .card-spotlight .text-zinc-500, [data-theme="light"] .card-spotlight .text-zinc-400, [data-theme="light"] .card-spotlight .text-zinc-600 { color: #71717a !important; }
     [data-theme="light"] .bg-zinc-900\/80, [data-theme="light"] .bg-zinc-900\/90, [data-theme="light"] .bg-zinc-900 { background-color: #ffffff !important; border-color: #e4e4e7 !important; color: #18181b !important; }
     [data-theme="light"] .bg-zinc-800 { background-color: #e4e4e7 !important; }
+    @media (max-width: 768px) {
+        #message-input { font-size: 16px !important; }
+    }
 </style>
 
 <script>
@@ -685,10 +778,12 @@
     const sidebar = document.getElementById("sidebar");
     const mobileOverlay = document.getElementById("mobile-overlay");
     const charCount = document.getElementById("char-count");
+    const plusMenuBtn = document.getElementById("plus-menu-btn");
+    const plusDropdownMenu = document.getElementById("plus-dropdown-menu");
 
     let isStreaming = false, controller = null, activeDocumentId = null;
     let renameConversationId = null, folderTargetId = null;
-    let webSearchEnabled = false, compareEnabled = false, imageMode = false;
+    let webSearchEnabled = false, compareEnabled = false, imageMode = false, videoMode = false;
     let stickToBottom = true, attachedImage = null;
     let shareToken = {{ 'null' if not conversation.share_token else "'" + conversation.share_token + "'" }};
 
@@ -872,14 +967,109 @@
         if (compareEnabled) { capCompare.classList.remove('hidden'); anyActive = true; }
         else capCompare.classList.add('hidden');
 
+        const capVideo = document.getElementById('cap-video');
+        if (videoMode) { capVideo?.classList.remove('hidden'); anyActive = true; }
+        else capVideo?.classList.add('hidden');
+
         if (anyActive) { bar.classList.remove('hidden'); bar.classList.add('flex'); }
         else { bar.classList.add('hidden'); bar.classList.remove('flex'); }
+
+        updatePlusMenuBadges();
     }
 
     document.getElementById('cap-web')?.addEventListener('click', () => webSearchBtn.click());
     document.getElementById('cap-doc-close')?.addEventListener('click', e => { e.stopPropagation(); clearDocumentSelection(); });
     document.getElementById('cap-image')?.addEventListener('click', toggleImageMode);
     document.getElementById('cap-compare')?.addEventListener('click', () => compareBtn.click());
+    document.getElementById('cap-video')?.addEventListener('click', () => {
+        videoMode = false;
+        updateCapabilityBadges();
+        showToast("Video mode dismissed", "info");
+    });
+
+    // ---------- PLUS MENU CONTROLLER ----------
+    function updatePlusMenuBadges() {
+        const webBadge = document.getElementById("menu-web-badge");
+        const compareBadge = document.getElementById("menu-compare-badge");
+        if (webBadge) {
+            webBadge.textContent = webSearchEnabled ? "ON" : "OFF";
+            webBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${webSearchEnabled ? 'bg-blue-500/20 text-blue-500' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`;
+        }
+        if (compareBadge) {
+            compareBadge.textContent = compareEnabled ? "ON" : "OFF";
+            compareBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${compareEnabled ? 'bg-emerald-500/20 text-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`;
+        }
+        if (plusMenuBtn) {
+            const hasActiveTool = webSearchEnabled || compareEnabled || imageMode || videoMode || activeDocumentId || attachedImage;
+            plusMenuBtn.classList.toggle("text-indigo-600", hasActiveTool);
+            plusMenuBtn.classList.toggle("dark:text-indigo-400", hasActiveTool);
+        }
+    }
+
+    plusMenuBtn?.addEventListener("click", e => {
+        e.stopPropagation();
+        sfx.playClick();
+        updatePlusMenuBadges();
+        plusDropdownMenu?.classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", e => {
+        if (!plusDropdownMenu?.classList.contains("hidden")) {
+            if (!plusDropdownMenu?.contains(e.target) && !plusMenuBtn?.contains(e.target)) {
+                plusDropdownMenu?.classList.add("hidden");
+            }
+        }
+    });
+
+    window.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            plusDropdownMenu?.classList.add("hidden");
+        }
+    });
+
+    document.getElementById("menu-upload-doc")?.addEventListener("click", () => {
+        sfx.playClick();
+        plusDropdownMenu?.classList.add("hidden");
+        document.getElementById("file-input")?.click();
+    });
+
+    document.getElementById("menu-attach-image")?.addEventListener("click", () => {
+        sfx.playClick();
+        plusDropdownMenu?.classList.add("hidden");
+        document.getElementById("image-input")?.click();
+    });
+
+    document.getElementById("menu-web-search")?.addEventListener("click", () => {
+        sfx.playClick();
+        webSearchBtn?.click();
+        updatePlusMenuBadges();
+        plusDropdownMenu?.classList.add("hidden");
+    });
+
+    document.getElementById("menu-compare-model")?.addEventListener("click", () => {
+        sfx.playClick();
+        compareBtn?.click();
+        updatePlusMenuBadges();
+        plusDropdownMenu?.classList.add("hidden");
+    });
+
+    document.getElementById("menu-image-gen")?.addEventListener("click", () => {
+        sfx.playClick();
+        if (!imageMode) toggleImageMode();
+        plusDropdownMenu?.classList.add("hidden");
+        input.focus();
+    });
+
+    document.getElementById("menu-video-gen")?.addEventListener("click", () => {
+        sfx.playClick();
+        videoMode = true;
+        updateCapabilityBadges();
+        input.value = "/video Cinematic 4K drone shot of ";
+        autoResizeTextarea();
+        input.focus();
+        showToast("Video generation prompt ready 🎬", "info");
+        plusDropdownMenu?.classList.add("hidden");
+    });
 
     function triggerSearchPrompt() {
         sfx.playClick();
@@ -895,12 +1085,28 @@
         if (!imageMode) toggleImageMode();
         usePrompt('A futuristic holographic AI neural engine glowing gradient 8k');
     }
+    function triggerVideoPrompt() {
+        sfx.playClick();
+        videoMode = true;
+        updateCapabilityBadges();
+        usePrompt('Cinematic 4K drone shot of a futuristic cyberpunk metropolis with neon reflections in the rain');
+    }
 
     // ---------- MARKDOWN & CODE PREVIEWS ----------
     if (window.marked) marked.setOptions({ breaks: true, gfm: true });
     function renderMarkdown(element, text) {
         if (window.marked && window.DOMPurify) element.innerHTML = DOMPurify.sanitize(marked.parse(text || ""));
         else element.textContent = text || "";
+
+        // Auto-wrap tables in touch-friendly responsive scroller for Android, iOS, Windows, Mac
+        element.querySelectorAll('table').forEach(table => {
+            if (table.parentElement.classList.contains('table-responsive-wrapper')) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-responsive-wrapper my-3 w-full overflow-x-auto rounded-xl border border-[var(--border)] custom-scrollbar';
+            table.parentNode.insertBefore(wrapper, table);
+            wrapper.appendChild(table);
+            table.className = 'w-full text-left text-xs sm:text-sm border-collapse';
+        });
         element.querySelectorAll('pre code').forEach(b => { if (window.hljs) hljs.highlightElement(b); });
         element.querySelectorAll('pre').forEach(pre => {
             if (pre.parentElement.classList.contains('code-wrapper')) return;
@@ -1044,7 +1250,7 @@
         if (row.querySelector(".message-actions")) return;
         const role = row.dataset.role;
         const actions = document.createElement("div");
-        actions.className = "message-actions flex items-center gap-2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity";
+        actions.className = "message-actions flex flex-wrap items-center gap-2 mt-2 opacity-85 hover:opacity-100 transition-opacity";
         if (role === "user") {
             actions.innerHTML = `
                 <button class="edit-message-btn text-zinc-500 hover:text-zinc-200 text-[10px] font-bold uppercase tracking-wider"><i class="fas fa-pen mr-1"></i>Edit</button>
@@ -1084,7 +1290,7 @@
         const head = `<div class="msg-head ${role === "user" ? "flex-row-reverse" : ""}"><span>${role === "user" ? "You" : "Irus"}</span><span class="dot"></span><span>${now}</span></div>`;
         row.innerHTML = `
             ${role === "assistant" ? aiAvatar : ""}
-            <div class="flex flex-col max-w-[88%] md:max-w-[78%] min-w-0 ${role === "user" ? "items-end" : ""}">
+            <div class="flex flex-col max-w-[92%] sm:max-w-[86%] md:max-w-[78%] min-w-0 ${role === "user" ? "items-end" : ""}">
                 ${head}
                 <div class="msg-bubble ${role === "user" ? "user" : "ai"}">
                     ${imageData ? `<img src="${imageData}" class="max-w-[220px] w-full rounded-xl mb-2 border border-zinc-700" alt="attached">` : ""}
@@ -1574,18 +1780,19 @@
             group.className = "folder-group mb-3";
             const header = document.createElement("div");
             header.className = "flex items-center justify-between px-2 mb-1";
-            header.innerHTML = `<span class="flex items-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest"><i class="fas ${folderName === "Uncategorized" ? "fa-inbox" : "fa-folder"} text-xs"></i>${escapeHtml(folderName)}<span class="text-zinc-600 font-normal">(${grouped[folderName].length})</span></span>
-                ${folderName !== "Uncategorized" ? `<button class="delete-folder-btn text-zinc-600 hover:text-red-400 p-2" data-folder="${escapeHtml(folderName)}"><i class="fas fa-trash text-[10px]"></i></button>` : ""}`;
+            header.innerHTML = `<span class="flex items-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest"><i class="fas ${folderName === "Uncategorized" ? "fa-inbox" : "fa-folder"} text-xs"></i>${escapeHtml(folderName)}<span class="text-zinc-500 font-normal">(${grouped[folderName].length})</span></span>
+                ${folderName !== "Uncategorized" ? `<button class="delete-folder-btn text-zinc-400 hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400 p-1 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" data-folder="${escapeHtml(folderName)}" title="Delete folder"><i class="fas fa-trash text-[10px]"></i></button>` : ""}`;
             group.appendChild(header);
             grouped[folderName].forEach(conv => {
                 const item = document.createElement("div");
-                item.className = `conversation-item group flex items-center gap-1 rounded-lg px-2 py-1.5 ${conv.id == conversationId ? "bg-zinc-900" : "hover:bg-zinc-900/60"}`;
+                item.className = `conversation-item group flex items-center gap-1 rounded-lg px-2 py-1.5 ${conv.id == conversationId ? "bg-zinc-200/80 dark:bg-zinc-800" : "hover:bg-zinc-100 dark:hover:bg-zinc-900/60"}`;
                 item.dataset.conversationId = conv.id; item.dataset.title = conv.title;
-                item.innerHTML = `<a href="/chat/${conv.id}" class="conversation-title flex-1 min-w-0 px-1 py-1 text-xs text-zinc-400 hover:text-zinc-200 truncate">${escapeHtml(conv.title)}</a>
-                    <span class="text-[9px] text-zinc-600 flex-shrink-0 group-hover:hidden">${relTime(conv.updated_at)}</span>
-                    <button type="button" class="move-to-folder-btn opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-indigo-400 px-2 py-1" title="Move to folder"><i class="fas fa-folder-plus text-[10px]"></i></button>
-                    <button type="button" class="rename-chat-btn opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-indigo-400 px-2 py-1" title="Rename"><i class="fas fa-pen text-[10px]"></i></button>
-                    <button type="button" class="delete-chat-btn opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-red-400 px-2 py-1" title="Delete"><i class="fas fa-trash text-[10px]"></i></button>`;
+                item.innerHTML = `<a href="/chat/${conv.id}" class="conversation-title flex-1 min-w-0 px-1 py-1 text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white truncate font-medium">${escapeHtml(conv.title)}</a>
+                    <div class="flex items-center gap-0.5 flex-shrink-0">
+                        <button type="button" class="move-to-folder-btn text-zinc-400 hover:text-indigo-600 dark:text-zinc-500 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Move to folder"><i class="fas fa-folder-plus text-[10px]"></i></button>
+                        <button type="button" class="rename-chat-btn text-zinc-400 hover:text-indigo-600 dark:text-zinc-500 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Rename"><i class="fas fa-pen text-[10px]"></i></button>
+                        <button type="button" class="delete-chat-btn text-zinc-400 hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Delete"><i class="fas fa-trash text-[10px]"></i></button>
+                    </div>`;
                 group.appendChild(item);
             });
             foldersContainer.appendChild(group);
@@ -1649,6 +1856,7 @@
         { cmd: '/web', icon: 'fa-globe', desc: 'Toggle live web search', action: () => webSearchBtn.click() },
         { cmd: '/compare', icon: 'fa-code-branch', desc: 'Compare models side-by-side', action: () => compareBtn.click() },
         { cmd: '/image', icon: 'fa-wand-magic-sparkles', desc: 'Toggle AI image generator (Flux Realism)', action: toggleImageMode },
+        { cmd: '/video', icon: 'fa-video', desc: 'Generate cinematic AI video prompt & motion', action: () => { videoMode = true; updateCapabilityBadges(); input.value = '/video Cinematic 4K drone shot of '; autoResizeTextarea(); input.focus(); } },
         { cmd: '/realistic', icon: 'fa-camera', desc: 'Generate 8K photorealistic image', action: () => { if (!imageMode) toggleImageMode(); input.value = '8k photorealistic award-winning national geographic photo of '; autoResizeTextarea(); input.focus(); } },
         { cmd: '/doc', icon: 'fa-paperclip', desc: 'Upload a document', action: () => document.getElementById('file-input').click() },
         { cmd: '/remember', icon: 'fa-brain', desc: 'Save a memory', action: () => { input.value = 'Remember that '; input.focus(); } },
@@ -1909,9 +2117,9 @@
                             <p class="text-[9px] text-zinc-500">${(doc.ext || '').toUpperCase()} · ${metaStr}</p>
                         </div>
                     </div>
-                    <div class="flex items-center opacity-70 group-hover:opacity-100 transition-opacity">
-                        <button class="summary-doc-btn text-zinc-500 hover:text-purple-400 p-1 mr-0.5 rounded transition-colors" title="AI Summary" data-id="${doc.id}" data-name="${escapeHtml(doc.name)}"><i class="fas fa-bolt text-[10px]"></i></button>
-                        <button class="delete-doc-btn text-zinc-500 hover:text-red-400 p-1 rounded transition-colors" title="Delete document" data-id="${doc.id}"><i class="fas fa-trash text-[10px]"></i></button>
+                    <div class="flex items-center gap-0.5 flex-shrink-0">
+                        <button class="summary-doc-btn text-zinc-400 hover:text-purple-600 dark:text-zinc-500 dark:hover:text-purple-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="AI Summary" data-id="${doc.id}" data-name="${escapeHtml(doc.name)}"><i class="fas fa-bolt text-[10px]"></i></button>
+                        <button class="delete-doc-btn text-zinc-400 hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Delete document" data-id="${doc.id}"><i class="fas fa-trash text-[10px]"></i></button>
                     </div>`;
                 div.addEventListener("click", e => {
                     if (e.target.closest(".delete-doc-btn") || e.target.closest(".summary-doc-btn")) return;
