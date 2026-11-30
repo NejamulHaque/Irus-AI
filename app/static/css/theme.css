@@ -578,6 +578,57 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 [data-theme="light"] .text-zinc-100, [data-theme="light"] .text-zinc-200, [data-theme="light"] .text-zinc-300 { color: var(--t-2) !important; }
 [data-theme="light"] .text-zinc-400, [data-theme="light"] .text-zinc-500 { color: var(--t-3) !important; }
 [data-theme="light"] .text-zinc-600 { color: var(--t-4) !important; }
+
+/* Elements that must always retain white text and icons on dark backgrounds in light mode */
+[data-theme="light"] #send-btn,
+[data-theme="light"] #send-btn *,
+[data-theme="light"] #trial-send-btn,
+[data-theme="light"] #trial-send-btn *,
+[data-theme="light"] #sandbox-send-btn,
+[data-theme="light"] #sandbox-send-btn *,
+[data-theme="light"] .btn-openai-black,
+[data-theme="light"] .btn-openai-black *,
+[data-theme="light"] .btn-try-irus,
+[data-theme="light"] .btn-try-irus *,
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-primary *,
+[data-theme="light"] .btn-accent,
+[data-theme="light"] .btn-accent *,
+[data-theme="light"] .btn-danger,
+[data-theme="light"] .btn-danger *,
+[data-theme="light"] #stop-btn,
+[data-theme="light"] #stop-btn *,
+[data-theme="light"] .msg-bubble.user,
+[data-theme="light"] .msg-bubble.user *,
+[data-theme="light"] .bg-black,
+[data-theme="light"] .bg-black *,
+[data-theme="light"] .bg-indigo-600,
+[data-theme="light"] .bg-indigo-600 * {
+    color: #ffffff !important;
+}
+
+/* OpenAI / ChatGPT Style Unified Send Button */
+#send-btn, #trial-send-btn {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+#send-btn i, #trial-send-btn i {
+    color: #ffffff !important;
+}
+[data-theme="dark"] #send-btn, [data-theme="dark"] #trial-send-btn {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+}
+[data-theme="dark"] #send-btn i, [data-theme="dark"] #trial-send-btn i {
+    color: #000000 !important;
+}
+#stop-btn {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+#stop-btn i {
+    color: #ffffff !important;
+}
 [data-theme="light"] .hover\:bg-zinc-800:hover, [data-theme="light"] .hover\:bg-zinc-900:hover { background-color: var(--bg-2) !important; }
 [data-theme="light"] #toast-container > div { background: rgba(255,255,255,.95) !important; border-color: #e4e4e7 !important; color: #27272a !important; }
 [data-theme="light"] #toast-container > div i { color: #4f46e5 !important; }

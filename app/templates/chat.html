@@ -369,7 +369,7 @@
                         <button id="enhance-prompt-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors active:scale-95" title="🪄 AI Prompt Enhancer"><i class="fas fa-wand-magic-sparkles text-sm"></i></button>
                         <button id="mic-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full hover:bg-zinc-200/70 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors active:scale-95" title="Voice Input"><i class="fas fa-microphone text-sm"></i></button>
                         <button id="stop-btn" class="hidden w-9 h-9 md:w-10 md:h-10 rounded-full bg-red-500 text-white hover:bg-red-600 flex items-center justify-center active:scale-95 transition-all shadow-sm" title="Stop response"><i class="fas fa-stop text-xs"></i></button>
-                        <button id="send-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-black text-white dark:bg-white dark:text-black hover:opacity-90 flex items-center justify-center active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-sm" title="Send message" disabled><i class="fas fa-arrow-up text-sm font-bold"></i></button>
+                        <button id="send-btn" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-black text-white dark:bg-white dark:text-black hover:opacity-90 flex items-center justify-center active:scale-95 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-sm" title="Send message" disabled><i class="fas fa-arrow-up text-sm font-bold" style="color: inherit !important;"></i></button>
                     </div>
                 </div>
 
@@ -789,6 +789,30 @@
     [data-theme="light"] .conversation-item.active-chat-item .conversation-title { color: #000000 !important; font-weight: 600 !important; }
     [data-theme="dark"] .conversation-item.active-chat-item { background-color: #212121 !important; color: #ffffff !important; border-color: #383838 !important; }
     [data-theme="dark"] .conversation-item.active-chat-item .conversation-title { color: #ffffff !important; font-weight: 600 !important; }
+
+    /* Send button & Stop button - high contrast guaranteed */
+    #send-btn {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+    }
+    #send-btn i {
+        color: #ffffff !important;
+    }
+    [data-theme="dark"] #send-btn {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+    [data-theme="dark"] #send-btn i {
+        color: #000000 !important;
+    }
+    #stop-btn {
+        background-color: #ef4444 !important;
+        color: #ffffff !important;
+    }
+    #stop-btn i {
+        color: #ffffff !important;
+    }
+
     .message-content blockquote { border-left: 3px solid var(--accent); padding: .4rem .9rem; margin: .8rem 0;
       background: rgba(99,102,241,.07); border-radius: 0 .6rem .6rem 0; color: var(--t-2); }
     .message-content hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
