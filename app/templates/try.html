@@ -40,6 +40,12 @@
 
         <!-- Live Trial Message Counter & Auth CTAs -->
         <div class="flex items-center gap-3">
+            <!-- Live Date & Time Clock Pill -->
+            <div id="trial-clock-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-300">
+                <i class="far fa-clock text-indigo-500 text-[10px]"></i>
+                <span id="trial-clock-text"></span>
+            </div>
+
             <!-- Counter Pill -->
             <div id="trial-counter-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800">
                 <i class="fas fa-bolt text-amber-500 text-[11px]"></i>
@@ -335,12 +341,27 @@
         }
     }
 
+    function formatMessageDateTime(d = new Date()) {
+        const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const timeStr = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        return `${dateStr} · ${timeStr}`;
+    }
+
     function appendUserMessage(text) {
         const div = document.createElement('div');
         div.className = 'flex justify-end';
+        const nowFormatted = formatMessageDateTime(new Date());
         div.innerHTML = `
-            <div class="max-w-[85%] px-4 py-3 rounded-2xl bg-zinc-100 text-zinc-900 text-sm leading-relaxed border border-zinc-200 shadow-sm">
-                ${escapeHTML(text)}
+            <div class="max-w-[85%] flex flex-col items-end">
+                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium mb-1.5 flex items-center gap-1.5">
+                    <span>You</span>
+                    <span>•</span>
+                    <i class="far fa-clock text-[9px] opacity-75"></i>
+                    <span>${nowFormatted}</span>
+                </div>
+                <div class="px-4 py-3 rounded-2xl bg-zinc-100 text-zinc-900 text-sm leading-relaxed border border-zinc-200 shadow-sm">
+                    ${escapeHTML(text)}
+                </div>
             </div>
         `;
         thread.appendChild(div);
@@ -349,14 +370,34 @@
     function createAssistantBubble() {
         const div = document.createElement('div');
         div.className = 'flex items-start gap-3';
+        const nowFormatted = formatMessageDateTime(new Date());
         div.innerHTML = `
             <img src="/static/icons/icon-192.png" class="w-8 h-8 rounded-xl object-cover mt-0.5 shadow-sm" alt="Irus AI">
-            <div class="flex-1 min-w-0 bg-white border border-zinc-200 rounded-2xl p-5 text-sm text-zinc-900 leading-relaxed shadow-sm">
-                <div class="content-body whitespace-pre-wrap"><span class="inline-block w-2 h-4 bg-zinc-900 animate-pulse"></span></div>
+            <div class="flex-1 min-w-0">
+                <div class="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium mb-1.5 flex items-center gap-1.5">
+                    <span>Irus</span>
+                    <span>•</span>
+                    <i class="far fa-clock text-[9px] opacity-75"></i>
+                    <span>${nowFormatted}</span>
+                </div>
+                <div class="bg-white border border-zinc-200 rounded-2xl p-5 text-sm text-zinc-900 leading-relaxed shadow-sm">
+                    <div class="content-body whitespace-pre-wrap"><span class="inline-block w-2 h-4 bg-zinc-900 animate-pulse"></span></div>
+                </div>
             </div>
         `;
         return div;
     }
+
+    function updateTrialClock() {
+        const el = document.getElementById("trial-clock-text");
+        if (!el) return;
+        const now = new Date();
+        const dateStr = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        el.textContent = `${dateStr} · ${timeStr}`;
+    }
+    setInterval(updateTrialClock, 1000);
+    updateTrialClock();
 
     function escapeHTML(str) {
         const p = document.createElement('p');

@@ -121,6 +121,10 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>{{ config.get('AI_PROVIDER', 'groq')|upper }} LPU 820 TPS</span>
                 </div>
+                <div id="live-chat-clock" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700/60 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 shadow-sm" title="Current chatting date & time">
+                    <i class="far fa-clock text-[10px] text-indigo-500"></i>
+                    <span id="live-clock-text"></span>
+                </div>
                 <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1 !px-2.5 text-[11px] shadow-sm hidden sm:inline-flex" title="Open Guest Browser Trial"><i class="fas fa-sparkles text-amber-500 text-[9px]"></i><span>Try Irus</span></a>
                 <button id="shortcuts-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95" title="Shortcuts (?)"><i class="fas fa-keyboard text-xs"></i></button>
                 <button id="share-chat-btn" class="w-9 h-9 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-white transition-colors active:scale-95" title="Share"><i class="fas fa-share-nodes text-xs"></i></button>
@@ -138,7 +142,7 @@
                         <div class="msg-head {% if message.role == 'user' %}flex-row-reverse{% endif %}">
                             <span>{{ 'You' if message.role == 'user' else 'Irus' }}</span>
                             <span class="dot"></span>
-                            <span>{{ message.created_at.strftime('%H:%M') }}</span>
+                            <span class="msg-timestamp" data-utc="{{ message.created_at.isoformat() if message.created_at else '' }}" title="{{ message.created_at.strftime('%A, %B %d, %Y %I:%M %p UTC') if message.created_at else '' }}"><i class="far fa-clock text-[9px] mr-1 opacity-70"></i>{{ message.created_at.strftime('%b %d, %Y · %I:%M %p') if message.created_at else '' }}</span>
                         </div>
                         <div class="msg-bubble {{ 'user' if message.role == 'user' else 'ai' }}">
                             {% if message.image_data %}<img src="{{ message.image_data }}" class="max-w-[220px] w-full rounded-xl mb-2 border border-zinc-700" alt="attached">{% endif %}
@@ -708,6 +712,7 @@
     .msg-head { display: flex; align-items: center; gap: .45rem; font-size: 9.5px; font-weight: 700;
       letter-spacing: .1em; text-transform: uppercase; color: var(--t-4); margin: 0 .3rem .4rem; }
     .msg-head .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
+    .msg-head .msg-timestamp { display: inline-flex; align-items: center; text-transform: none; letter-spacing: 0; font-weight: 500; font-family: inherit; }
     .msg-head .message-meta { display: inline-flex; align-items: center; gap: .25rem; text-transform: none; letter-spacing: 0; font-weight: 600; }
     .msg-bubble { position: relative; padding: .85rem 1.15rem; border-radius: 1.25rem; line-height: 1.7;
       word-break: break-word; overflow-wrap: break-word; box-sizing: border-box; max-width: 100%; transition: box-shadow .25s ease, border-color .25s ease; }
@@ -1349,17 +1354,24 @@
         m.innerHTML = `<i class="fas fa-bolt text-indigo-400"></i> ${seconds.toFixed(2)}s · 820 tps`;
         head.appendChild(m);
     }
+    function formatMessageDateTime(d = new Date()) {
+        const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        const timeStr = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        return `${dateStr} · ${timeStr}`;
+    }
     function appendMessage(role, content = "", messageId = null, imageData = null) {
         removeEmptyState();
         const row = document.createElement("div");
         row.className = `message-row group flex gap-3 max-w-4xl mx-auto ${role === "user" ? "justify-end" : "justify-start"}`;
         row.dataset.role = role;
         if (messageId) row.dataset.messageId = messageId;
-        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const dNow = new Date();
+        const nowFormatted = formatMessageDateTime(dNow);
+        const nowFullTitle = dNow.toLocaleString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         const userInitial = "{{ current_user.username[0].upper() }}";
         const aiAvatar = `<img src="/static/icons/icon-192.png" class="msg-avatar mt-5" alt="Irus AI">`;
         const userAvatar = `<div class="msg-avatar user-init mt-5">${userInitial}</div>`;
-        const head = `<div class="msg-head ${role === "user" ? "flex-row-reverse" : ""}"><span>${role === "user" ? "You" : "Irus"}</span><span class="dot"></span><span>${now}</span></div>`;
+        const head = `<div class="msg-head ${role === "user" ? "flex-row-reverse" : ""}"><span>${role === "user" ? "You" : "Irus"}</span><span class="dot"></span><span class="msg-timestamp" title="${nowFullTitle}"><i class="far fa-clock text-[9px] mr-1 opacity-70"></i>${nowFormatted}</span></div>`;
         row.innerHTML = `
             ${role === "assistant" ? aiAvatar : ""}
             <div class="flex flex-col max-w-[92%] sm:max-w-[86%] md:max-w-[78%] min-w-0 ${role === "user" ? "items-end" : ""}">
@@ -2658,9 +2670,38 @@
         }
     });
 
+    // ---------- DATE & TIME SYSTEM ----------
+    function initTimestampsAndClock() {
+        document.querySelectorAll('.msg-timestamp[data-utc]').forEach(el => {
+            const utc = el.getAttribute('data-utc');
+            if (!utc) return;
+            try {
+                const d = new Date(utc.endsWith('Z') ? utc : utc + 'Z');
+                if (!isNaN(d.getTime())) {
+                    const dateStr = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                    const timeStr = d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+                    el.innerHTML = `<i class="far fa-clock text-[9px] mr-1 opacity-70"></i>${dateStr} · ${timeStr}`;
+                    el.title = d.toLocaleString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+                }
+            } catch (e) {}
+        });
+
+        function updateLiveClock() {
+            const el = document.getElementById("live-clock-text");
+            if (!el) return;
+            const now = new Date();
+            const dateStr = now.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+            el.textContent = `${dateStr} · ${timeStr}`;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+    }
+
     // ---------- INITIALIZATION ----------
     document.addEventListener("DOMContentLoaded", () => {
         initDynamicGreeting();
+        initTimestampsAndClock();
         document.querySelectorAll(".message-row").forEach(row => {
             const c = row.querySelector(".message-content");
             renderMarkdown(c, c.dataset.content || "");

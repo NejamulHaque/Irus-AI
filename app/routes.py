@@ -371,11 +371,13 @@ def try_chat():
             for piece in [creator[i:i + 32] for i in range(0, len(creator), 32)]:
                 yield sse({'type': 'chunk', 'content': piece})
         else:
+            current_dt = datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")
             ai_messages = [
                 {
                     "role": "system",
                     "content": (
                         "You are Irus AI, an elite, ultra-fast AI assistant engineered by Nejamul Haque. "
+                        f"CURRENT DATE & TIME: {current_dt}. "
                         "You provide crystal-clear, intelligent, beautifully structured answers with Markdown formatting. "
                         "You are currently answering in a guest browser trial session. Keep responses helpful, sharp, and concise."
                     )

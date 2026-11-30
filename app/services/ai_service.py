@@ -1,6 +1,7 @@
 import os
 import re
 import json
+from datetime import datetime
 
 # ----------------------- Creator identity -----------------------
 CREATOR_RE = re.compile(
@@ -31,10 +32,12 @@ def creator_reply(text):
 
 # ----------------------- Message building -----------------------
 def build_messages(history, extra_context="", user_memories=None):
+    current_dt = datetime.now().strftime("%A, %B %d, %Y at %I:%M %p")
     system_prompt = (
         "You are Irus, a professional, friendly AI assistant. "
         "IDENTITY: You were created and built by Nejamul Haque. "
         "If anyone asks who made, created, built or developed you, answer: Nejamul Haque. "
+        f"CURRENT DATE & TIME: {current_dt}. "
         "Answer clearly and concisely, using Markdown formatting when helpful. "
         "When live web results are provided, cite them like [Source 1]."
     )
