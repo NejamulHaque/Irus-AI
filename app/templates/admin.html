@@ -2,11 +2,11 @@
 {% block title %}Platform Control Plane — Irus AI{% endblock %}
 
 {% block content %}
-<div class="min-h-screen bg-zinc-950 text-zinc-200 pb-20">
+<div class="min-h-screen bg-[var(--bg-0)] text-[var(--t-1)] pb-20 transition-colors">
     <div class="max-w-7xl mx-auto px-4 md:px-8 pt-6 space-y-6">
 
         <!-- ============ HEADER & SYSTEM TELEMETRY HUD ============ -->
-        <div class="card-pro p-6 !bg-gradient-to-br !from-zinc-900/90 !via-zinc-900/60 !to-indigo-950/30 border border-zinc-800 shadow-2xl relative overflow-hidden">
+        <div class="card-pro p-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl relative overflow-hidden">
             <div class="absolute -right-16 -top-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
                 <div>
@@ -16,39 +16,39 @@
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
-                                <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Platform <span class="text-grad">Control Plane</span></h1>
+                                <h1 class="text-2xl md:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Platform <span class="text-grad">Control Plane</span></h1>
                                 <span class="badge badge-green text-[10px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping mr-1"></span>NOMINAL</span>
                             </div>
-                            <p class="text-xs text-zinc-400 mt-0.5">Real-time telemetry, model intelligence, financial analytics & user governance</p>
+                            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Real-time telemetry, model intelligence, financial analytics & user governance</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Telemetry Pills & Global Exports -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-900/80 border border-zinc-800 text-[11px] font-mono text-zinc-300">
-                        <i class="fas fa-server text-indigo-400"></i>
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono text-zinc-800 dark:text-zinc-300">
+                        <i class="fas fa-server text-indigo-500 dark:text-indigo-400"></i>
                         <span>{{ system_info.os }}</span>
-                        <span class="text-zinc-600">|</span>
-                        <span class="text-emerald-400">Py {{ system_info.python_version }}</span>
-                        <span class="text-zinc-600">|</span>
-                        <span class="text-indigo-400">DB: {{ system_info.db_size_mb }} MB</span>
+                        <span class="text-zinc-400 dark:text-zinc-600">|</span>
+                        <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Py {{ system_info.python_version }}</span>
+                        <span class="text-zinc-400 dark:text-zinc-600">|</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-semibold">DB: {{ system_info.db_size_mb }} MB</span>
                     </div>
 
                     <div class="flex items-center gap-1.5">
                         <div class="dropdown relative inline-block">
-                            <button id="export-dropdown-btn" class="btn btn-ghost !min-h-0 !py-2 text-xs">
-                                <i class="fas fa-download text-indigo-400"></i> Export CSV <i class="fas fa-chevron-down text-[9px] ml-1"></i>
+                            <button id="export-dropdown-btn" class="btn btn-ghost !min-h-0 !py-2 text-xs border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white">
+                                <i class="fas fa-download text-indigo-500 dark:text-indigo-400 mr-1"></i> Export CSV <i class="fas fa-chevron-down text-[9px] ml-1"></i>
                             </button>
-                            <div id="export-menu" class="hidden absolute right-0 mt-2 w-48 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl z-50 p-2 space-y-1">
-                                <a href="{{ url_for('main.export_users') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800 text-xs text-zinc-300 hover:text-white transition-colors">
-                                    <i class="fas fa-users text-indigo-400 w-4"></i> Export Users
+                            <div id="export-menu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl z-50 p-2 space-y-1">
+                                <a href="{{ url_for('main.export_users') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors">
+                                    <i class="fas fa-users text-indigo-500 w-4"></i> Export Users
                                 </a>
-                                <a href="{{ url_for('main.export_subscriptions') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800 text-xs text-zinc-300 hover:text-white transition-colors">
-                                    <i class="fas fa-crown text-amber-400 w-4"></i> Export Subscriptions
+                                <a href="{{ url_for('main.export_subscriptions') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors">
+                                    <i class="fas fa-crown text-amber-500 w-4"></i> Export Subscriptions
                                 </a>
-                                <a href="{{ url_for('main.export_api_logs') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-800 text-xs text-zinc-300 hover:text-white transition-colors">
-                                    <i class="fas fa-key text-cyan-400 w-4"></i> Export API Logs
+                                <a href="{{ url_for('main.export_api_logs') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors">
+                                    <i class="fas fa-key text-cyan-500 w-4"></i> Export API Logs
                                 </a>
                             </div>
                         </div>
@@ -64,7 +64,7 @@
             </div>
 
             <!-- Navigation Tabs -->
-            <div class="flex items-center gap-2 mt-6 pt-4 border-t border-zinc-800/80 overflow-x-auto pb-1 text-xs font-semibold no-scrollbar flex-nowrap whitespace-nowrap">
+            <div class="flex items-center gap-2 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 overflow-x-auto pb-1 text-xs font-semibold no-scrollbar flex-nowrap whitespace-nowrap">
                 <button class="nav-tab active px-3.5 py-1.5 rounded-xl transition-all flex-shrink-0" data-tab="tab-overview"><i class="fas fa-chart-pie mr-1.5"></i>Overview & Analytics</button>
                 <button class="nav-tab px-3.5 py-1.5 rounded-xl transition-all flex-shrink-0" data-tab="tab-users"><i class="fas fa-users mr-1.5"></i>Users ({{ stats.users }})</button>
                 <button class="nav-tab px-3.5 py-1.5 rounded-xl transition-all flex-shrink-0" data-tab="tab-finance"><i class="fas fa-coins mr-1.5"></i>Revenue & Pro ({{ pending_subs|length }} pending)</button>
@@ -319,13 +319,13 @@
         <div id="tab-finance" class="tab-content hidden space-y-6">
 
             <!-- Pending Payments Approval Queue -->
-            <div class="card-pro p-6 shadow-2xl border-amber-500/30 !bg-gradient-to-br !from-zinc-900 !to-amber-950/20">
+            <div class="card-pro p-6 shadow-xl border-amber-500/30 bg-white dark:bg-zinc-900">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <h3 class="text-base font-bold text-white flex items-center gap-2">
-                            <i class="fas fa-hourglass-half text-amber-400"></i> Pending UPI Payments (Verification Queue)
+                        <h3 class="text-base font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+                            <i class="fas fa-hourglass-half text-amber-500 dark:text-amber-400"></i> Pending UPI Payments (Verification Queue)
                         </h3>
-                        <p class="text-xs text-zinc-400">Review submitted transaction IDs (UTR) and activate Pro subscriptions</p>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400">Review submitted transaction IDs (UTR) and activate Pro subscriptions</p>
                     </div>
                     <span class="badge badge-amber font-mono">{{ pending_subs|length }} In Review</span>
                 </div>
@@ -542,11 +542,11 @@
         <div id="tab-system" class="tab-content hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Site-wide Broadcast Banner -->
-                <div class="card-pro p-6 shadow-xl border-amber-500/20 !bg-gradient-to-br !from-zinc-900 !to-amber-950/20">
-                    <h3 class="text-sm font-bold text-white flex items-center gap-2 mb-1">
-                        <i class="fas fa-bullhorn text-amber-400"></i> Site-Wide Broadcast Announcement
+                <div class="card-pro p-6 shadow-xl border-amber-500/20 bg-white dark:bg-zinc-900">
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2 mb-1">
+                        <i class="fas fa-bullhorn text-amber-500 dark:text-amber-400"></i> Site-Wide Broadcast Announcement
                     </h3>
-                    <p class="text-xs text-zinc-400 mb-4">Displays a prominent banner on all pages. Leave blank to disable.</p>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 mb-4">Displays a prominent banner on all pages. Leave blank to disable.</p>
                     <textarea id="broadcast-msg" rows="3" class="input-pro text-xs mb-3" placeholder="e.g. 🚀 Scheduled maintenance tonight at 2 AM UTC...">{{ active_broadcast.message if active_broadcast else '' }}</textarea>
                     <button id="save-broadcast" class="btn btn-accent w-full !min-h-0 !py-2.5 text-xs font-bold">
                         <i class="fas fa-paper-plane mr-1.5"></i> Publish Broadcast Banner
@@ -618,10 +618,10 @@
         btn.addEventListener('click', () => {
             document.querySelectorAll('.nav-tab').forEach(b => {
                 b.classList.remove('active', 'bg-indigo-600', 'text-white');
-                b.classList.add('text-zinc-400');
+                b.classList.add('text-zinc-600', 'dark:text-zinc-400', 'hover:bg-zinc-100', 'dark:hover:bg-zinc-800');
             });
             btn.classList.add('active', 'bg-indigo-600', 'text-white');
-            btn.classList.remove('text-zinc-400');
+            btn.classList.remove('text-zinc-600', 'dark:text-zinc-400', 'hover:bg-zinc-100', 'dark:hover:bg-zinc-800');
 
             const tabId = btn.dataset.tab;
             document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
@@ -633,7 +633,7 @@
     const initialActive = document.querySelector('.nav-tab.active');
     if (initialActive) {
         initialActive.classList.add('bg-indigo-600', 'text-white');
-        initialActive.classList.remove('text-zinc-400');
+        initialActive.classList.remove('text-zinc-600', 'dark:text-zinc-400');
     }
 
     // ---------- EXPORT DROPDOWN ----------

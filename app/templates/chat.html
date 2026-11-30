@@ -241,22 +241,22 @@
 
                 <!-- Active Capabilities Dynamic Badges Strip -->
                 <div id="active-caps-bar" class="hidden mb-2 flex flex-wrap items-center gap-2 px-1">
-                    <span id="cap-web" class="hidden capability-chip bg-blue-500/15 border border-blue-500/30 text-blue-400 cursor-pointer hover:bg-blue-500/25 transition-colors">
+                    <span id="cap-web" class="hidden capability-chip bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300 dark:hover:bg-blue-500/25 cursor-pointer transition-colors">
                         <i class="fas fa-globe text-[10px]"></i><span>Live Web Search Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
-                    <span id="cap-doc" class="hidden capability-chip bg-purple-500/15 border border-purple-500/30 text-purple-400 transition-colors flex items-center gap-1.5">
+                    <span id="cap-doc" class="hidden capability-chip bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-500/15 dark:border-purple-500/30 dark:text-purple-300 transition-colors flex items-center gap-1.5">
                         <i id="cap-doc-icon" class="fas fa-file-lines text-[10px]"></i>
                         <span id="cap-doc-name" class="font-medium truncate max-w-[140px]">Document Active</span>
-                        <button id="doc-summary-trigger" class="ml-1 px-1.5 py-0.5 rounded-md bg-purple-500/30 hover:bg-purple-500/50 text-purple-200 text-[9px] font-bold flex items-center gap-1 transition-colors" title="Instant AI Summary & Key Takeaways"><i class="fas fa-bolt text-amber-300 text-[8px]"></i>Summary</button>
-                        <button id="cap-doc-close" class="hover:text-white p-0.5 ml-0.5"><i class="fas fa-xmark text-[9px]"></i></button>
+                        <button id="doc-summary-trigger" class="ml-1 px-1.5 py-0.5 rounded-md bg-purple-100 dark:bg-purple-500/30 hover:bg-purple-200 dark:hover:bg-purple-500/50 text-purple-700 dark:text-purple-200 text-[9px] font-bold flex items-center gap-1 transition-colors" title="Instant AI Summary & Key Takeaways"><i class="fas fa-bolt text-amber-500 dark:text-amber-300 text-[8px]"></i>Summary</button>
+                        <button id="cap-doc-close" class="hover:text-purple-900 dark:hover:text-white p-0.5 ml-0.5"><i class="fas fa-xmark text-[9px]"></i></button>
                     </span>
-                    <span id="cap-image" class="hidden capability-chip bg-pink-500/15 border border-pink-500/30 text-pink-400 cursor-pointer hover:bg-pink-500/25 transition-colors">
+                    <span id="cap-image" class="hidden capability-chip bg-pink-50 text-pink-700 border border-pink-200 hover:bg-pink-100 dark:bg-pink-500/15 dark:border-pink-500/30 dark:text-pink-300 dark:hover:bg-pink-500/25 cursor-pointer transition-colors">
                         <i class="fas fa-palette text-[10px]"></i><span>Photorealistic 8K Image Mode Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
-                    <span id="cap-compare" class="hidden capability-chip bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 cursor-pointer hover:bg-emerald-500/25 transition-colors">
+                    <span id="cap-compare" class="hidden capability-chip bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:border-emerald-500/30 dark:text-emerald-300 dark:hover:bg-emerald-500/25 cursor-pointer transition-colors">
                         <i class="fas fa-code-branch text-[10px]"></i><span>Model Compare Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
-                    <span id="cap-video" class="hidden capability-chip bg-amber-500/15 border border-amber-500/30 text-amber-400 cursor-pointer hover:bg-amber-500/25 transition-colors">
+                    <span id="cap-video" class="hidden capability-chip bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 dark:bg-amber-500/15 dark:border-amber-500/30 dark:text-amber-300 dark:hover:bg-amber-500/25 cursor-pointer transition-colors">
                         <i class="fas fa-video text-[10px]"></i><span>Cinematic Video Mode Active</span><i class="fas fa-xmark text-[9px] ml-1"></i>
                     </span>
                 </div>
@@ -297,58 +297,58 @@
 
                         <!-- Popup Dropdown Menu -->
                         <div id="plus-dropdown-menu" class="hidden absolute bottom-full left-0 mb-3 w-64 md:w-72 bg-[var(--bg-0)] border border-[var(--border)] rounded-2xl shadow-2xl p-2 z-50 animate-pop backdrop-blur-xl">
-                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 px-3 py-1.5">Capabilities & Tools</div>
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 px-3 py-1.5">Capabilities & Tools</div>
                             
-                            <button type="button" id="menu-upload-doc" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-file-lines"></i></div>
+                            <button type="button" id="menu-upload-doc" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-file-lines"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Upload Document</p>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">PDF, DOCX, Code, TXT</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">PDF, DOCX, Code, TXT</p>
                                 </div>
                             </button>
 
-                            <button type="button" id="menu-attach-image" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-image"></i></div>
+                            <button type="button" id="menu-attach-image" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-image"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Attach Image</p>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">Analyze with Vision 👁️</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">Analyze with Vision 👁️</p>
                                 </div>
                             </button>
 
-                            <button type="button" id="menu-web-search" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-globe"></i></div>
+                            <button type="button" id="menu-web-search" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-globe"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Live Web Search</p>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">Browse live web & citations</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">Browse live web & citations</p>
                                 </div>
                                 <span id="menu-web-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">OFF</span>
                             </button>
 
-                            <button type="button" id="menu-compare-model" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-code-compare"></i></div>
+                            <button type="button" id="menu-compare-model" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-code-compare"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-1.5">
                                         <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Compare Model</p>
                                         {% if not current_user.is_pro %}<span class="badge badge-indigo text-[8px] !py-0"><i class="fas fa-crown"></i> PRO</span>{% endif %}
                                     </div>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">Side-by-side LLM answers</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">Side-by-side LLM answers</p>
                                 </div>
                                 <span id="menu-compare-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">OFF</span>
                             </button>
 
-                            <button type="button" id="menu-image-gen" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-wand-magic-sparkles"></i></div>
+                            <button type="button" id="menu-image-gen" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-wand-magic-sparkles"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Image Generation</p>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">Neural Flux 8K realism</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">Neural Flux 8K realism</p>
                                 </div>
                             </button>
 
-                            <button type="button" id="menu-video-gen" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-left transition-colors text-zinc-700 dark:text-zinc-200">
-                                <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-video"></i></div>
+                            <button type="button" id="menu-video-gen" class="dropdown-menu-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xs flex-shrink-0"><i class="fas fa-video"></i></div>
                                 <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold leading-tight text-[var(--t-1)]">Video Generation</p>
-                                    <p class="text-[10px] text-zinc-400 leading-tight">Cinematic prompt & motion</p>
+                                    <p class="text-[10px] menu-subtext text-zinc-500 dark:text-zinc-400 leading-tight">Cinematic prompt & motion</p>
                                 </div>
                             </button>
                         </div>
@@ -721,6 +721,74 @@
     .msg-bubble.user ::selection { background: rgba(255,255,255,.3); }
     .msg-bubble.user p code { background: rgba(255,255,255,.18); color: #fff; }
     .message-content { font-size: .92rem; line-height: 1.7; word-break: break-word; overflow-wrap: break-word; }
+    .message-content table, .table-responsive-wrapper table {
+        width: 100%;
+        min-width: 540px;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 0.85rem;
+        word-break: normal !important;
+        overflow-wrap: normal !important;
+    }
+    .message-content th, .table-responsive-wrapper th {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        word-wrap: normal !important;
+        overflow-wrap: normal !important;
+        min-width: 100px;
+        padding: 0.75rem 1rem;
+        background: var(--bg-2);
+        color: var(--t-1);
+        font-weight: 600;
+        border: 1px solid var(--border);
+        text-align: left;
+    }
+    .message-content td, .table-responsive-wrapper td {
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border);
+        color: var(--t-2);
+        line-height: 1.6;
+        vertical-align: top;
+        word-break: normal !important;
+        word-wrap: normal !important;
+        overflow-wrap: normal !important;
+    }
+    .message-content td:first-child, .table-responsive-wrapper td:first-child {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        word-wrap: normal !important;
+        overflow-wrap: normal !important;
+        font-weight: 600;
+        min-width: 90px;
+    }
+    [data-theme="light"] .message-content th, [data-theme="light"] .table-responsive-wrapper th {
+        background: #f4f4f5 !important;
+        color: #18181b !important;
+        border-color: #e4e4e7 !important;
+    }
+    [data-theme="light"] .message-content td, [data-theme="light"] .table-responsive-wrapper td {
+        color: #27272a !important;
+        border-color: #e4e4e7 !important;
+    }
+
+    /* Dropdown menu items clean high-contrast styling */
+    .dropdown-menu-item { background: transparent !important; color: var(--t-1) !important; transition: background-color 0.15s ease, color 0.15s ease; }
+    .dropdown-menu-item:hover { background-color: var(--bg-2) !important; }
+    [data-theme="light"] .dropdown-menu-item { background: transparent !important; color: #18181b !important; }
+    [data-theme="light"] .dropdown-menu-item:hover { background-color: #f4f4f5 !important; color: #09090b !important; }
+    [data-theme="light"] .dropdown-menu-item p { color: #18181b !important; }
+    [data-theme="light"] .dropdown-menu-item .menu-subtext { color: #71717a !important; }
+    [data-theme="dark"] .dropdown-menu-item { background: transparent !important; color: #f4f4f5 !important; }
+    [data-theme="dark"] .dropdown-menu-item:hover { background-color: #27272a !important; color: #ffffff !important; }
+    [data-theme="dark"] .dropdown-menu-item p { color: #f4f4f5 !important; }
+    [data-theme="dark"] .dropdown-menu-item .menu-subtext { color: #a1a1aa !important; }
+
+    /* Sidebar active conversation item */
+    .conversation-item.active-chat-item { background-color: var(--bg-2) !important; color: var(--t-1) !important; border: 1px solid var(--border) !important; }
+    [data-theme="light"] .conversation-item.active-chat-item { background-color: #f0f0f2 !important; color: #000000 !important; border-color: #e5e5e7 !important; }
+    [data-theme="light"] .conversation-item.active-chat-item .conversation-title { color: #000000 !important; font-weight: 600 !important; }
+    [data-theme="dark"] .conversation-item.active-chat-item { background-color: #212121 !important; color: #ffffff !important; border-color: #383838 !important; }
+    [data-theme="dark"] .conversation-item.active-chat-item .conversation-title { color: #ffffff !important; font-weight: 600 !important; }
     .message-content blockquote { border-left: 3px solid var(--accent); padding: .4rem .9rem; margin: .8rem 0;
       background: rgba(99,102,241,.07); border-radius: 0 .6rem .6rem 0; color: var(--t-2); }
     .message-content hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
@@ -870,14 +938,21 @@
     if (sfxBtn) sfxBtn.addEventListener('click', () => sfx.toggle());
 
     // ---------- TOASTS ----------
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'info') {
         const box = document.getElementById('toast-container');
         if (!box) return;
         const t = document.createElement('div');
-        t.className = `flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium pointer-events-auto animate-pop ${
-            type === 'success' ? 'bg-emerald-950/90 border-emerald-800 text-emerald-200' :
-            type === 'error' ? 'bg-red-950/90 border-red-800 text-red-200' : 'bg-zinc-900/95 border-zinc-800 text-zinc-200'}`;
-        t.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle text-emerald-400' : type === 'error' ? 'fa-exclamation-circle text-red-400' : 'fa-info-circle text-indigo-400'}"></i> ${message}`;
+        let colorClasses = 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-xl';
+        let iconClass = 'fa-info-circle text-indigo-600 dark:text-indigo-400';
+        if (type === 'success') {
+            colorClasses = 'bg-emerald-50 dark:bg-emerald-950/90 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 shadow-xl';
+            iconClass = 'fa-check-circle text-emerald-600 dark:text-emerald-400';
+        } else if (type === 'error') {
+            colorClasses = 'bg-red-50 dark:bg-red-950/90 border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 shadow-xl';
+            iconClass = 'fa-exclamation-circle text-red-600 dark:text-red-400';
+        }
+        t.className = `flex items-center gap-3 px-4 py-3 rounded-2xl border text-xs sm:text-sm font-medium pointer-events-auto animate-pop ${colorClasses}`;
+        t.innerHTML = `<i class="fas ${iconClass}"></i> <span>${message}</span>`;
         box.appendChild(t);
         setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, 3200);
     }
@@ -993,11 +1068,11 @@
         const compareBadge = document.getElementById("menu-compare-badge");
         if (webBadge) {
             webBadge.textContent = webSearchEnabled ? "ON" : "OFF";
-            webBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${webSearchEnabled ? 'bg-blue-500/20 text-blue-500' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`;
+            webBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${webSearchEnabled ? 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-400' : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'}`;
         }
         if (compareBadge) {
             compareBadge.textContent = compareEnabled ? "ON" : "OFF";
-            compareBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${compareEnabled ? 'bg-emerald-500/20 text-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`;
+            compareBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${compareEnabled ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400' : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400'}`;
         }
         if (plusMenuBtn) {
             const hasActiveTool = webSearchEnabled || compareEnabled || imageMode || videoMode || activeDocumentId || attachedImage;
@@ -1213,37 +1288,10 @@
         return Math.floor(s / 86400) + 'd';
     }
 
-    // ---------- TYPEWRITER PLACEHOLDER ----------
-    const PLACEHOLDERS = [
-        'Message Irus... ( type "/" for commands )',
-        'Ask anything, write code, analyze data...',
-        'Type /realistic for 8K photorealistic AI images...',
-        'Type /web to search the live web in real-time...',
-        'Upload PDF, Word, PowerPoint, Excel, or code...',
-        'Press Ctrl+K for the quick action palette...'
-    ];
-    let phIdx = 0, phPos = 0, phDel = false, phPause = 0;
-    setInterval(() => {
-        if (imageMode || activeDocumentId || webSearchEnabled || document.activeElement === input || (input && input.value)) return;
-        if (phPause > 0) { phPause--; return; }
-        const target = PLACEHOLDERS[phIdx];
-        if (!phDel) {
-            phPos++;
-            input.placeholder = target.slice(0, phPos);
-            if (phPos >= target.length) {
-                phDel = true;
-                phPause = 35; // pause ~1.8 seconds so the user can read the prompt
-            }
-        } else {
-            phPos--;
-            input.placeholder = target.slice(0, phPos);
-            if (phPos <= 0) {
-                phDel = false;
-                phIdx = (phIdx + 1) % PLACEHOLDERS.length;
-                phPause = 6;
-            }
-        }
-    }, 50);
+    // ---------- CALM STATIC PLACEHOLDER (ChatGPT / Gemini style) ----------
+    if (input) {
+        input.placeholder = "Message Irus...";
+    }
 
     // ---------- MESSAGE ACTIONS ----------
     function addMessageActions(row) {
@@ -1785,13 +1833,13 @@
             group.appendChild(header);
             grouped[folderName].forEach(conv => {
                 const item = document.createElement("div");
-                item.className = `conversation-item group flex items-center gap-1 rounded-lg px-2 py-1.5 ${conv.id == conversationId ? "bg-zinc-200/80 dark:bg-zinc-800" : "hover:bg-zinc-100 dark:hover:bg-zinc-900/60"}`;
+                item.className = `conversation-item group flex items-center gap-1 rounded-lg px-2 py-1.5 ${conv.id == conversationId ? "active-chat-item" : "hover:bg-zinc-200/60 dark:hover:bg-zinc-800/60"}`;
                 item.dataset.conversationId = conv.id; item.dataset.title = conv.title;
                 item.innerHTML = `<a href="/chat/${conv.id}" class="conversation-title flex-1 min-w-0 px-1 py-1 text-xs text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white truncate font-medium">${escapeHtml(conv.title)}</a>
                     <div class="flex items-center gap-0.5 flex-shrink-0">
-                        <button type="button" class="move-to-folder-btn text-zinc-400 hover:text-indigo-600 dark:text-zinc-500 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Move to folder"><i class="fas fa-folder-plus text-[10px]"></i></button>
-                        <button type="button" class="rename-chat-btn text-zinc-400 hover:text-indigo-600 dark:text-zinc-500 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Rename"><i class="fas fa-pen text-[10px]"></i></button>
-                        <button type="button" class="delete-chat-btn text-zinc-400 hover:text-red-600 dark:text-zinc-500 dark:hover:text-red-400 p-1.5 rounded hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors" title="Delete"><i class="fas fa-trash text-[10px]"></i></button>
+                        <button type="button" class="move-to-folder-btn text-zinc-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors" title="Move to folder"><i class="fas fa-folder-plus text-[10px]"></i></button>
+                        <button type="button" class="rename-chat-btn text-zinc-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 p-1.5 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors" title="Rename"><i class="fas fa-pen text-[10px]"></i></button>
+                        <button type="button" class="delete-chat-btn text-zinc-500 hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-400 p-1.5 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors" title="Delete"><i class="fas fa-trash text-[10px]"></i></button>
                     </div>`;
                 group.appendChild(item);
             });

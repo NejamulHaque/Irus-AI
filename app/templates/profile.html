@@ -1,26 +1,26 @@
 {% extends "base.html" %}
+{% block title %}My Profile — Irus AI{% endblock %}
 
 {% block content %}
 {% set s = stats or {} %}
-<div class="min-h-screen bg-zinc-950 text-zinc-200 pb-20">
+<div class="min-h-screen bg-[var(--bg-0)] text-[var(--t-1)] pb-20 transition-colors">
 
-    <!-- Cover -->
-    <div class="h-40 md:h-52 relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
-        <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="icon-float absolute -bottom-6 right-6 w-14 h-14 object-cover hidden md:block" alt="Irus AI">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 22px 22px;"></div>
-        <div class="absolute top-4 left-4 flex items-center gap-2">
-            <a href="{{ url_for('main.index') }}" class="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 backdrop-blur-md text-white text-xs font-semibold hover:bg-black/50 active:scale-95"><i class="fas fa-arrow-left"></i> Back to Chat</a>
+    <!-- Clean Minimalist Cover Banner (OpenAI / Gemini Inspired) -->
+    <div class="h-32 md:h-40 relative bg-gradient-to-r from-zinc-100 via-zinc-200 to-zinc-100 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="absolute top-4 left-4 flex items-center gap-2 z-10">
+            <a href="{{ url_for('main.index') }}" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-black/70 backdrop-blur-md text-zinc-800 dark:text-zinc-200 text-xs font-semibold hover:bg-white dark:hover:bg-black border border-zinc-200 dark:border-zinc-700 shadow-sm active:scale-95 transition-all"><i class="fas fa-arrow-left text-[11px]"></i> Back to Chat</a>
             <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1.5 !px-3 text-xs shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
         </div>
         {% if current_user.is_admin %}
-        <a href="{{ url_for('main.admin_dashboard') }}" class="absolute top-4 right-4 flex items-center gap-2 px-3 py-2 rounded-xl bg-black/30 backdrop-blur-md text-red-300 text-xs font-semibold hover:bg-black/50 active:scale-95"><i class="fas fa-shield-halved"></i> Admin</a>
+        <a href="{{ url_for('main.admin_dashboard') }}" class="absolute top-4 right-4 flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-black/70 backdrop-blur-md text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-white dark:hover:bg-black border border-zinc-200 dark:border-zinc-700 shadow-sm active:scale-95 transition-all"><i class="fas fa-shield-halved text-[11px]"></i> Admin</a>
         {% endif %}
     </div>
 
     <div class="max-w-5xl mx-auto px-4">
 
         <!-- Identity card -->
-        <div class="glass relative -mt-10 md:-mt-12 p-5 md:p-6 shadow-2xl">
+        <div class="card-pro relative -mt-10 md:-mt-12 p-5 md:p-6 shadow-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl">
             <div class="flex flex-col md:flex-row md:items-center gap-5">
                 <div class="relative w-24 h-24 md:w-28 md:h-28 flex-shrink-0 mx-auto md:mx-0">
                     {% if current_user.avatar %}
@@ -28,10 +28,10 @@
                     {% else %}
                     <div id="avatar-preview" class="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-3xl font-bold text-white border-2 border-indigo-500/50 shadow-xl">{{ current_user.username[0].upper() }}</div>
                     {% endif %}
-                    <label for="avatar-input" class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center cursor-pointer hover:bg-zinc-200 active:scale-95 shadow-lg" title="Change avatar"><i class="fas fa-camera text-xs"></i></label>
+                    <label for="avatar-input" class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white flex items-center justify-center cursor-pointer hover:bg-zinc-100 dark:hover:bg-zinc-700 border border-zinc-200 dark:border-zinc-700 active:scale-95 shadow-md transition-all" title="Change avatar"><i class="fas fa-camera text-xs"></i></label>
                 </div>
                 <div class="flex-1 text-center md:text-left min-w-0">
-                    <h1 class="text-2xl font-bold text-white flex items-center justify-center md:justify-start gap-2 flex-wrap">
+                    <h1 class="text-2xl font-bold text-zinc-900 dark:text-white flex items-center justify-center md:justify-start gap-2 flex-wrap">
                         {{ current_user.username }}
                         {% if current_user.is_admin %}<span class="badge badge-red">Admin</span>{% endif %}
                         <span class="badge badge-green">Active</span>
@@ -39,52 +39,52 @@
                         {% elif pending_sub %}<span class="badge badge-red"><i class="fas fa-hourglass-half"></i> Payment under review</span>
                         {% else %}<a href="/pricing" class="badge badge-indigo" style="text-decoration:none;"><i class="fas fa-crown"></i> Go Pro</a>{% endif %}
                     </h1>
-                    <p class="text-sm text-zinc-500 mt-1 flex items-center justify-center md:justify-start gap-2">
-                        <i class="fas fa-envelope text-xs"></i> {{ current_user.email or 'no email set' }}
-                        <button type="button" id="copy-email" class="text-zinc-600 hover:text-white transition-colors" title="Copy email"><i class="fas fa-copy text-xs"></i></button>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fas fa-envelope text-xs text-zinc-400"></i> {{ current_user.email or 'no email set' }}
+                        <button type="button" id="copy-email" class="text-zinc-400 hover:text-black dark:hover:text-white transition-colors" title="Copy email"><i class="fas fa-copy text-xs"></i></button>
                     </p>
-                    <p class="text-xs text-zinc-600 mt-2"><i class="fas fa-cake-candles mr-1"></i> Member since {{ current_user.created_at.strftime('%B %Y') }} · Model: <span class="text-indigo-400 font-semibold">{{ current_user.preferred_model }}</span></p>
+                    <p class="text-xs text-zinc-500 mt-2"><i class="fas fa-cake-candles mr-1"></i> Member since {{ current_user.created_at.strftime('%B %Y') }} · Model: <span class="text-indigo-600 dark:text-indigo-400 font-semibold">{{ current_user.preferred_model }}</span></p>
                 </div>
             </div>
 
             <!-- Stats strip -->
             <div class="grid grid-cols-3 md:grid-cols-6 gap-2 mt-5">
-                {% for label, key, color in [('Chats','conversations','text-white'), ('Messages','messages','text-white'), ('Docs','documents','text-white'), ('Memories','memories','text-white'), ('API Keys','api_keys','text-amber-400'), ('API Calls','api_requests','text-amber-400')] %}
-                <div class="card-pro lift p-3 text-center">
+                {% for label, key, color in [('Chats','conversations','text-zinc-900 dark:text-white'), ('Messages','messages','text-zinc-900 dark:text-white'), ('Docs','documents','text-zinc-900 dark:text-white'), ('Memories','memories','text-zinc-900 dark:text-white'), ('API Keys','api_keys','text-amber-500 dark:text-amber-400'), ('API Calls','api_requests','text-amber-500 dark:text-amber-400')] %}
+                <div class="card-pro lift p-3 text-center bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl">
                     <p class="text-lg font-bold {{ color }} counter" data-count="{{ s.get(key, 0) if s is mapping else 0 }}">0</p>
-                    <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">{{ label }}</p>
+                    <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">{{ label }}</p>
                 </div>
                 {% endfor %}
             </div>
         </div>
 
-        <div class="card-pro p-5 mt-5 md:mt-6">
-            <h3 class="text-sm font-bold text-white mb-3"><i class="fas fa-gauge-high text-indigo-400 mr-2"></i>Your Current Limits</h3>
-    <div class="grid grid-cols-3 gap-3 text-center">
-        <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800">
-            <p class="text-2xl font-bold text-white">{{ stats.documents }}</p>
-            <p class="text-[10px] text-zinc-500 mt-1">Documents {% if current_user.is_pro %}∞{% else %}/ 3{% endif %}</p>
+        <div class="card-pro p-5 mt-5 md:mt-6 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white mb-3"><i class="fas fa-gauge-high text-indigo-500 dark:text-indigo-400 mr-2"></i>Your Current Limits</h3>
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800">
+                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">{{ stats.documents }}</p>
+                    <p class="text-[10px] text-zinc-500 mt-1">Documents {% if current_user.is_pro %}∞{% else %}/ 3{% endif %}</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800">
+                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">{% if current_user.is_pro %}∞{% else %}5{% endif %}</p>
+                    <p class="text-[10px] text-zinc-500 mt-1">Images / day</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800">
+                    <p class="text-2xl font-bold text-zinc-900 dark:text-white">{% if current_user.is_pro %}120{% else %}40{% endif %}</p>
+                    <p class="text-[10px] text-zinc-500 mt-1">Msgs / min</p>
+                </div>
+            </div>
+            {% if not current_user.is_pro %}
+            <a href="/pricing" class="btn btn-accent w-full mt-4"><i class="fas fa-crown mr-1.5"></i> Unlock Unlimited — Go Pro</a>
+            {% endif %}
         </div>
-        <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800">
-            <p class="text-2xl font-bold text-white">{% if current_user.is_pro %}∞{% else %}5{% endif %}</p>
-            <p class="text-[10px] text-zinc-500 mt-1">Images / day</p>
-        </div>
-        <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800">
-            <p class="text-2xl font-bold text-white">{% if current_user.is_pro %}120{% else %}40{% endif %}</p>
-            <p class="text-[10px] text-zinc-500 mt-1">Msgs / min</p>
-        </div>
-    </div>
-    {% if not current_user.is_pro %}
-    <a href="/pricing" class="btn btn-accent w-full mt-4"><i class="fas fa-crown"></i> Unlock Unlimited — Go Pro</a>
-    {% endif %}
-</div>
 
         <!-- Tabs -->
         <div class="flex gap-2 mt-6 overflow-x-auto custom-scrollbar pb-1">
-            <button class="tab-btn btn btn-accent !min-h-0 !py-2 text-xs" data-tab="profile"><i class="fas fa-user-pen"></i> Profile</button>
-            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs" data-tab="security"><i class="fas fa-lock"></i> Security</button>
-            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs" data-tab="developer"><i class="fas fa-key"></i> Developer</button>
-            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs" data-tab="session"><i class="fas fa-right-from-bracket"></i> Session</button>
+            <button class="tab-btn btn btn-accent !min-h-0 !py-2 text-xs" data-tab="profile"><i class="fas fa-user-pen mr-1"></i> Profile</button>
+            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs border border-zinc-200 dark:border-transparent text-zinc-700 dark:text-zinc-300" data-tab="security"><i class="fas fa-lock mr-1"></i> Security</button>
+            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs border border-zinc-200 dark:border-transparent text-zinc-700 dark:text-zinc-300" data-tab="developer"><i class="fas fa-key mr-1"></i> Developer</button>
+            <button class="tab-btn btn btn-ghost !min-h-0 !py-2 text-xs border border-zinc-200 dark:border-transparent text-zinc-700 dark:text-zinc-300" data-tab="session"><i class="fas fa-right-from-bracket mr-1"></i> Session</button>
         </div>
 
         <form method="POST" enctype="multipart/form-data" class="mt-4">
@@ -92,67 +92,67 @@
 
             <!-- PROFILE TAB -->
             <section id="tab-profile" class="tab-panel grid md:grid-cols-2 gap-5">
-                <div class="card-pro p-5">
-                    <h2 class="text-sm font-bold text-white mb-4"><i class="fas fa-id-card text-indigo-400 mr-2"></i>Public Profile</h2>
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+                    <h2 class="text-sm font-bold text-zinc-900 dark:text-white mb-4"><i class="fas fa-id-card text-indigo-500 dark:text-indigo-400 mr-2"></i>Public Profile</h2>
                     <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Bio</label>
                     <textarea name="bio" rows="4" class="input-pro !min-h-0 text-sm" placeholder="Tell Irus about yourself...">{{ current_user.bio or '' }}</textarea>
-                    <p class="text-[10px] text-zinc-600 mt-2">Used to personalize your experience.</p>
+                    <p class="text-[10px] text-zinc-500 mt-2">Used to personalize your experience.</p>
                 </div>
-                <div class="card-pro p-5">
-                    <h2 class="text-sm font-bold text-white mb-4"><i class="fas fa-microchip text-purple-400 mr-2"></i>AI Preferences</h2>
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+                    <h2 class="text-sm font-bold text-zinc-900 dark:text-white mb-4"><i class="fas fa-microchip text-purple-500 dark:text-purple-400 mr-2"></i>AI Preferences</h2>
                     <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">Preferred Model</label>
                     <select name="preferred_model" class="input-pro text-sm">
                         <option value="llama-3.1-8b-instant" {{ 'selected' if current_user.preferred_model == 'llama-3.1-8b-instant' }}>⚡ Llama 3.1 8B — Fast</option>
                         <option value="llama-3.3-70b-versatile" {{ 'selected' if current_user.preferred_model == 'llama-3.3-70b-versatile' }}>🧠 Llama 3.3 70B — Smart</option>
                         <option value="qwen/qwen3.6-27b" {{ 'selected' if current_user.preferred_model == 'qwen/qwen3.6-27b' }}>👁️ Qwen 3.6 27B — Vision</option>
                     </select>
-                    <div class="mt-4 p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] text-zinc-500 leading-relaxed">
-                        <i class="fas fa-circle-info text-indigo-400 mr-1"></i> Vision & Compare modes automatically pick their own models.
+                    <div class="mt-4 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        <i class="fas fa-circle-info text-indigo-500 mr-1"></i> Vision & Compare modes automatically pick their own models.
                     </div>
                 </div>
             </section>
 
             <!-- SECURITY TAB -->
             <section id="tab-security" class="tab-panel hidden grid md:grid-cols-2 gap-5">
-                <div class="card-pro p-5">
-                    <h2 class="text-sm font-bold text-white mb-4"><i class="fas fa-key text-emerald-400 mr-2"></i>Change Password</h2>
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+                    <h2 class="text-sm font-bold text-zinc-900 dark:text-white mb-4"><i class="fas fa-key text-emerald-500 mr-2"></i>Change Password</h2>
                     <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">New Password</label>
                     <div class="relative">
                         <input type="password" name="new_password" id="new-password" class="input-pro pr-12 text-sm" placeholder="Leave blank to keep current" autocomplete="new-password">
-                        <button type="button" id="eye-btn" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-zinc-600 hover:text-zinc-300"><i class="fas fa-eye text-xs"></i></button>
+                        <button type="button" id="eye-btn" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black dark:hover:text-white"><i class="fas fa-eye text-xs"></i></button>
                     </div>
                     <div class="flex gap-1.5 mt-3">
-                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-800"></div>
-                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-800"></div>
-                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-800"></div>
-                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-800"></div>
+                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
+                        <div class="pw-bar h-1 flex-1 rounded-full bg-zinc-200 dark:bg-zinc-800"></div>
                     </div>
-                    <p id="pw-label" class="text-[10px] text-zinc-600 mt-1.5">Minimum 8 chars with a letter + number.</p>
+                    <p id="pw-label" class="text-[10px] text-zinc-500 mt-1.5">Minimum 8 chars with a letter + number.</p>
                 </div>
-                <div class="card-pro p-5">
-                    <h2 class="text-sm font-bold text-white mb-4"><i class="fas fa-shield-halved text-emerald-400 mr-2"></i>Account Protection</h2>
-                    <ul class="space-y-2 text-xs text-zinc-400">
-                        <li class="flex items-center gap-2 p-2 rounded-lg bg-zinc-950 border border-zinc-800"><i class="fas fa-check-circle text-emerald-400"></i> Password hashed (scrypt)</li>
-                        <li class="flex items-center gap-2 p-2 rounded-lg bg-zinc-950 border border-zinc-800"><i class="fas fa-check-circle text-emerald-400"></i> Rate-limited login (20/min)</li>
-                        <li class="flex items-center gap-2 p-2 rounded-lg bg-zinc-950 border border-zinc-800"><i class="fas fa-check-circle text-emerald-400"></i> HttpOnly + SameSite session cookies</li>
-                        <li class="flex items-center gap-2 p-2 rounded-lg bg-zinc-950 border border-zinc-800"><i class="fas fa-check-circle text-emerald-400"></i> Honeypot anti-bot protection</li>
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+                    <h2 class="text-sm font-bold text-zinc-900 dark:text-white mb-4"><i class="fas fa-shield-halved text-emerald-500 mr-2"></i>Account Protection</h2>
+                    <ul class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+                        <li class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800"><i class="fas fa-check-circle text-emerald-500"></i> Password hashed (scrypt)</li>
+                        <li class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800"><i class="fas fa-check-circle text-emerald-500"></i> Rate-limited login (20/min)</li>
+                        <li class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800"><i class="fas fa-check-circle text-emerald-500"></i> HttpOnly + SameSite session cookies</li>
+                        <li class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-800"><i class="fas fa-check-circle text-emerald-500"></i> Honeypot anti-bot protection</li>
                     </ul>
                 </div>
             </section>
 
             <!-- DEVELOPER TAB -->
             <section id="tab-developer" class="tab-panel hidden">
-                <div class="card-pro p-5 border-amber-500/20">
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-sm font-bold text-white flex items-center gap-2"><i class="fas fa-key text-amber-400"></i> Developer Console</h2>
+                            <h2 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2"><i class="fas fa-key text-amber-500"></i> Developer Console</h2>
                             <p class="text-xs text-zinc-500 mt-1">{{ s.get('api_keys', 0) if s is mapping else 0 }} active key(s) · {{ s.get('api_requests', 0) if s is mapping else 0 }} requests. Build bots & apps on top of Irus.</p>
                         </div>
-                        <a href="{{ url_for('main.api_keys_page') }}" class="btn btn-accent text-xs"><i class="fas fa-arrow-right"></i> Open API Console</a>
+                        <a href="{{ url_for('main.api_keys_page') }}" class="btn btn-accent text-xs"><i class="fas fa-arrow-right mr-1"></i> Open API Console</a>
                     </div>
                     <div class="relative mt-4">
-                        <button type="button" id="copy-curl" class="absolute top-2 right-2 px-2 py-1 rounded-md bg-zinc-800 text-zinc-400 hover:text-white text-[10px] font-bold"><i class="fas fa-copy mr-1"></i>Copy</button>
-<pre class="text-xs text-zinc-400 overflow-x-auto leading-relaxed p-4 rounded-xl bg-zinc-950 border border-zinc-800">curl -X POST {{ url_for('main.api_chat', _external=True) }} \
+                        <button type="button" id="copy-curl" class="absolute top-2 right-2 px-2.5 py-1 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white text-[10px] font-bold transition-colors"><i class="fas fa-copy mr-1"></i>Copy</button>
+<pre class="text-xs text-zinc-800 dark:text-zinc-300 overflow-x-auto leading-relaxed p-4 rounded-2xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">curl -X POST {{ url_for('main.api_chat', _external=True) }} \
   -H "Authorization: Bearer ${IRUS_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello Irus!"}'</pre>
@@ -162,16 +162,16 @@
 
             <!-- SESSION TAB -->
             <section id="tab-session" class="tab-panel hidden">
-                <div class="card-pro p-5 border-red-500/20">
-                    <h2 class="text-sm font-bold text-white mb-2"><i class="fas fa-right-from-bracket text-red-400 mr-2"></i>Session</h2>
+                <div class="card-pro p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-sm">
+                    <h2 class="text-sm font-bold text-zinc-900 dark:text-white mb-2"><i class="fas fa-right-from-bracket text-red-500 mr-2"></i>Session</h2>
                     <p class="text-xs text-zinc-500 mb-4">Signing out ends this session on this device. Your data stays safe.</p>
-                    <a href="{{ url_for('main.logout') }}" class="btn btn-danger text-xs"><i class="fas fa-right-from-bracket"></i> Log out of Irus AI</a>
+                    <a href="{{ url_for('main.logout') }}" class="btn btn-danger text-xs"><i class="fas fa-right-from-bracket mr-1.5"></i> Log out of Irus AI</a>
                 </div>
             </section>
 
             <!-- Save bar -->
             <div class="flex justify-end mt-6">
-                <button type="submit" class="btn btn-primary px-6"><i class="fas fa-floppy-disk"></i> Save Changes</button>
+                <button type="submit" class="btn btn-openai-black !py-2.5 !px-6 text-xs shadow-md"><i class="fas fa-floppy-disk mr-1.5"></i> Save Changes</button>
             </div>
         </form>
     </div>
@@ -181,8 +181,12 @@
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            document.querySelectorAll('.tab-btn').forEach(b => b.className = b.className.replace('btn-accent', 'btn-ghost'));
-            btn.className = btn.className.replace('btn-ghost', 'btn-accent');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('btn-accent');
+                b.classList.add('btn-ghost');
+            });
+            btn.classList.remove('btn-ghost');
+            btn.classList.add('btn-accent');
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
             document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
         });
@@ -235,9 +239,9 @@
         if (v.length >= 8) sc++; if (v.length >= 12) sc++;
         if (/[A-Z]/.test(v) && /[a-z]/.test(v)) sc++; if (/\d/.test(v)) sc++; if (/[^A-Za-z0-9]/.test(v)) sc++;
         const level = v.length === 0 ? 0 : Math.min(4, Math.max(1, sc));
-        const colors = ['bg-zinc-800','bg-red-500','bg-orange-500','bg-yellow-500','bg-emerald-500'];
+        const colors = ['bg-zinc-200 dark:bg-zinc-800','bg-red-500','bg-orange-500','bg-yellow-500','bg-emerald-500'];
         const labels = ['Minimum 8 chars with a letter + number.','Weak','Fair','Good','Strong 💪'];
-        document.querySelectorAll('.pw-bar').forEach((b, i) => { b.className = `pw-bar h-1 flex-1 rounded-full ${i < level ? colors[level] : 'bg-zinc-800'}`; });
+        document.querySelectorAll('.pw-bar').forEach((b, i) => { b.className = `pw-bar h-1 flex-1 rounded-full ${i < level ? colors[level] : 'bg-zinc-200 dark:bg-zinc-800'}`; });
         document.getElementById('pw-label').textContent = labels[level];
     });
 </script>

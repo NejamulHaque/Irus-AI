@@ -1,68 +1,141 @@
 {% extends "base.html" %}
+{% block title %}{{ conversation.title }} — Irus AI{% endblock %}
 
 {% block content %}
-<div class="min-h-screen bg-zinc-950 text-zinc-200">
+<style>
+    .message-content table, .table-responsive-wrapper table {
+        width: 100% !important;
+        min-width: 520px !important;
+        border-collapse: collapse !important;
+        table-layout: auto !important;
+        font-size: 0.85rem !important;
+        word-break: normal !important;
+    }
+    .message-content th, .table-responsive-wrapper th {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        min-width: 100px !important;
+        padding: 0.75rem 1rem !important;
+        background: var(--bg-2) !important;
+        color: var(--t-1) !important;
+        font-weight: 600 !important;
+        border: 1px solid var(--border) !important;
+        text-align: left !important;
+    }
+    .message-content td, .table-responsive-wrapper td {
+        padding: 0.75rem 1rem !important;
+        border: 1px solid var(--border) !important;
+        color: var(--t-2) !important;
+        line-height: 1.6 !important;
+        vertical-align: top !important;
+    }
+    .message-content td:first-child, .table-responsive-wrapper td:first-child {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        font-weight: 600 !important;
+    }
+    [data-theme="light"] .message-content th { background: #f4f4f5 !important; color: #18181b !important; border-color: #e4e4e7 !important; }
+    [data-theme="light"] .message-content td { color: #27272a !important; border-color: #e4e4e7 !important; }
+    .table-responsive-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0.85rem 0;
+        border-radius: 0.75rem;
+        border: 1px solid var(--border);
+    }
+</style>
 
-    <!-- Sticky glass header -->
-    <header class="sticky top-0 z-40 glass !rounded-none border-x-0 border-t-0 px-4 md:px-8 py-3 flex items-center justify-between gap-3">
+<div class="min-h-screen bg-[var(--bg-0)] text-[var(--t-1)] flex flex-col transition-colors selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+    <!-- Sticky header (OpenAI / Gemini style) -->
+    <header class="sticky top-0 z-40 bg-[var(--bg-0)]/90 backdrop-blur-md border-b border-[var(--border)] px-4 md:px-8 py-3.5 flex items-center justify-between gap-3 shadow-sm">
         <div class="flex items-center gap-3 min-w-0">
-            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-indigo-500/20" alt="Irus AI">
+            <a href="{{ url_for('main.index') }}" class="flex items-center gap-2 group flex-shrink-0">
+                <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-xl object-cover shadow-sm transition-transform group-hover:scale-105" alt="Irus AI">
+            </a>
             <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">{{ conversation.title }}</p>
-                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Shared conversation</p>
+                <p class="text-sm font-bold text-zinc-900 dark:text-white truncate">{{ conversation.title }}</p>
+                <div class="flex items-center gap-1.5 text-[10px] text-zinc-500 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span>Shared Conversation</span>
+                </div>
             </div>
         </div>
-        <div class="flex items-center gap-2">
-            <button id="copy-link-btn" class="btn btn-ghost !min-h-0 !py-2 text-xs"><i class="fas fa-link"></i><span class="hidden sm:inline">Copy link</span></button>
-            <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus text-xs shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span></a>
-            <a href="{{ url_for('main.auth') }}" class="btn btn-accent !min-h-0 !py-2 text-xs"><i class="fas fa-rocket"></i><span class="hidden sm:inline">Sign In</span></a>
+        <div class="flex items-center gap-2 flex-shrink-0">
+            <button id="copy-link-btn" class="btn btn-ghost !min-h-0 !py-1.5 !px-3 text-xs border border-[var(--border)] text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white rounded-xl transition-all active:scale-95">
+                <i class="fas fa-link mr-1.5 text-indigo-500"></i><span class="hidden sm:inline">Copy Link</span>
+            </button>
+            <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-1.5 !px-3 text-xs shadow-sm">
+                <i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Irus</span>
+            </a>
+            <a href="{{ url_for('main.auth') }}" class="btn-openai-black !py-1.5 !px-3 text-xs shadow-sm">
+                <i class="fas fa-rocket mr-1 text-[10px]"></i><span>Sign In</span>
+            </a>
         </div>
     </header>
 
-    <!-- Messages -->
-    <main class="max-w-3xl mx-auto px-3 md:px-6 py-8 space-y-6">
+    <!-- Scrollable Messages Container -->
+    <main id="share-thread" class="max-w-3xl w-full mx-auto px-3 md:px-6 py-8 space-y-6 flex-1">
         {% for message in messages %}
         <div class="flex gap-3 {{ 'justify-end' if message.role == 'user' else 'justify-start' }} fade-in">
             {% if message.role == 'assistant' %}
-            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-lg object-cover flex-shrink-0 mt-1" alt="Irus AI">
+            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-8 h-8 rounded-xl object-cover flex-shrink-0 mt-1 shadow-sm" alt="Irus AI">
             {% endif %}
-            <div class="max-w-[85%] px-4 py-3 rounded-2xl {{ 'bg-indigo-600 text-white rounded-br-sm' if message.role == 'user' else 'glass text-zinc-300 rounded-bl-sm' }}">
+            <div class="max-w-[88%] sm:max-w-[82%] min-w-0 px-4 py-3.5 rounded-2xl {{ 'bg-indigo-600 text-white rounded-br-sm shadow-md' if message.role == 'user' else 'card-spotlight text-[var(--t-1)] bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-bl-sm shadow-sm' }}">
                 {% if message.image_data %}
-                <img src="{{ message.image_data }}" class="max-w-[220px] w-full rounded-xl mb-2 border border-zinc-700" alt="attached">
+                <img src="{{ message.image_data }}" class="max-w-[220px] w-full rounded-xl mb-2.5 border border-zinc-200 dark:border-zinc-700 shadow-sm" alt="attached">
                 {% endif %}
-                <div class="message-content text-sm leading-relaxed" data-content="{{ message.content | e }}"></div>
-                <p class="text-[10px] mt-2 {{ 'text-white/60' if message.role == 'user' else 'text-zinc-600' }}">{{ message.created_at.strftime('%b %d, %H:%M') }}</p>
+                <div class="message-content text-sm leading-relaxed overflow-x-auto" data-content="{{ message.content | e }}"></div>
+                <p class="text-[10px] mt-2.5 font-medium {{ 'text-white/75' if message.role == 'user' else 'text-zinc-400 dark:text-zinc-500' }}">{{ message.created_at.strftime('%b %d, %H:%M') }}</p>
             </div>
             {% if message.role == 'user' %}
-            <div class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-1 text-xs font-bold text-zinc-400">👤</div>
+            <div class="w-8 h-8 rounded-xl bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 mt-1 text-xs font-bold text-zinc-700 dark:text-zinc-300 shadow-sm">👤</div>
             {% endif %}
         </div>
         {% else %}
-        <p class="text-center text-zinc-600 italic">This conversation is empty.</p>
+        <div class="text-center py-16 text-zinc-500 italic">
+            <i class="fas fa-inbox text-3xl mb-3 text-zinc-400 block"></i>
+            This conversation is empty.
+        </div>
         {% endfor %}
     </main>
 
     <!-- CTA footer -->
-    <footer class="max-w-3xl mx-auto px-4 pb-12">
-        <div class="glass p-6 md:p-8 text-center lift">
-            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-14 h-14 rounded-2xl object-cover mx-auto mb-4 animate-float" alt="Irus AI">
-            <h2 class="text-xl font-bold text-white">Want your own AI command center?</h2>
-            <p class="text-sm text-zinc-500 mt-2 mb-5">Chat · Live search · Documents · Vision · Memory · Image gen — free forever.</p>
-            <a href="{{ url_for('main.auth') }}" class="btn btn-accent px-6"><i class="fas fa-rocket"></i> Create free account</a>
+    <footer class="max-w-3xl w-full mx-auto px-4 pb-12 mt-auto">
+        <div class="p-6 md:p-8 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm">
+            <img src="{{ url_for('static', filename='icons/icon-192.png') }}" class="w-14 h-14 rounded-2xl object-cover mx-auto mb-4 shadow-md shadow-indigo-500/20" alt="Irus AI">
+            <h2 class="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white">Want your own AI command center?</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-2 mb-6 max-w-md mx-auto">Streaming chat · Live web search · Documents · Computer Vision · Memory & AI image studio — free forever.</p>
+            <div class="flex items-center justify-center gap-3">
+                <a href="{{ url_for('main.auth') }}" class="btn-openai-black !py-2.5 !px-5 text-xs shadow-md"><i class="fas fa-rocket mr-1.5"></i> Create Free Account</a>
+                <a href="{{ url_for('main.try_irus') }}" class="btn-try-irus !py-2.5 !px-4 text-xs shadow-sm"><i class="fas fa-sparkles text-amber-500 text-[10px]"></i><span>Try Without Login</span></a>
+            </div>
         </div>
-        <p class="text-center text-[10px] text-zinc-700 mt-6">Powered by <span class="font-bold text-zinc-500">Irus AI</span> · built by Nejamul Haque</p>
+        <p class="text-center text-[10px] text-zinc-500 mt-6">Powered by <span class="font-bold text-zinc-700 dark:text-zinc-300">Irus AI</span> · Built by <a href="https://github.com/NejamulHaque" target="_blank" rel="noopener noreferrer" class="hover:underline font-semibold text-zinc-800 dark:text-zinc-200">Nejamul Haque</a></p>
     </footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
 <script>
+    if (window.marked) marked.setOptions({ breaks: true, gfm: true });
     document.querySelectorAll('.message-content').forEach(el => {
         el.innerHTML = DOMPurify.sanitize(marked.parse(el.dataset.content || ''));
+        // Responsive table scroller wrapper
+        el.querySelectorAll('table').forEach(table => {
+            if (table.parentElement.classList.contains('table-responsive-wrapper')) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-responsive-wrapper my-3 w-full overflow-x-auto rounded-xl border border-[var(--border)] custom-scrollbar';
+            table.parentNode.insertBefore(wrapper, table);
+            wrapper.appendChild(table);
+            table.className = 'w-full text-left text-xs sm:text-sm border-collapse';
+        });
     });
-    document.getElementById('copy-link-btn').addEventListener('click', () => {
+
+    document.getElementById('copy-link-btn')?.addEventListener('click', () => {
         navigator.clipboard.writeText(location.href);
-        showToast('Link copied to clipboard!', 'success');
+        showToast('Link copied to clipboard! 📋', 'success');
     });
 </script>
 {% endblock %}
